@@ -98,6 +98,14 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .step::before{counter-increment:s;content:counter(s);font-family:"Archivo",sans-serif;font-weight:900;font-size:22px;width:40px;height:40px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center}
 .step h3{font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;margin:0 0 4px}
 .step p{margin:0;color:var(--muted);max-width:80ch}
+.ctlrow{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;gap:8px 24px;align-items:center;margin-bottom:16px}
+@media (max-width:700px){.ctlrow{grid-template-columns:1fr}}
+.ctlrow label{font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.ctlrow output{font-family:"Archivo",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.ctlrow input[type=range]{width:100%;accent-color:#FFD100}
+.tiles.mini{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles.mini .tile{background:var(--bg)}
+@media (max-width:700px){.tiles.mini{grid-template-columns:1fr}}
 .method{font-size:13px;color:var(--muted);display:grid;gap:6px;max-width:92ch}
 .method p{margin:0}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
@@ -125,7 +133,7 @@ footer a{color:var(--ink)}
   <div class="tile"><b>2.7–6.4×</b><span>more Google reviews for <strong>Chopt</strong> than for the nearest Just Salad, at Grand Central, FiDi and Farragut Square</span></div>
 </section>
 
-<div class="bar"><b>Where we’d start:</b> make each of the 125+ locations show up for the healthy, quick lunch it actually serves (warm bowls, market plates, drive-thru, catering), then turn JS Rewards moments into review velocity, and track what AI assistants recommend every month.</div>
+<div class="bar"><b>Where we’d start:</b> make justsalad.com the first “Order online” option, make each of the 125+ locations show up for the healthy, quick lunch it actually serves (warm bowls, market plates, drive-thru, catering), then turn JS Rewards moments into review velocity, and track what AI assistants recommend every month.</div>
 
 <section>
   <p class="kicker">1 · Google Maps and local results</p>
@@ -183,7 +191,39 @@ footer a{color:var(--ink)}
 </section>
 
 <section>
-  <p class="kicker">4 · How this connects to what we shared in August</p>
+  <p class="kicker">4 · What a regular is worth</p>
+  <h2>The same bowl earns Just Salad less on DoorDash, and Google offers DoorDash first.</h2>
+  <p class="sub">Prices checked live at the Financial District (Maiden Ln) store on November 24, 2026, in Just Salad’s own ordering and on DoorDash.</p>
+  <div class="panel scroll">
+    <table>
+      <thead><tr><th>Item</th><th>Just Salad app / web</th><th>DoorDash</th><th>Markup</th></tr></thead>
+      <tbody>
+        <tr><td>Chicken Caesar</td><td class="num">$12.99</td><td class="num">$14.99</td><td class="num">+15%</td></tr>
+        <tr><td>Crispy Chicken Poblano</td><td class="num">$14.69</td><td class="num">$16.49</td><td class="num">+12%</td></tr>
+        <tr><td>Thai Chicken Crunch</td><td class="num">$13.99</td><td class="num">$15.99</td><td class="num">+14%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">DoorDash’s published delivery commission is 25% (Plus) or 30% (Premier); a chain Just Salad’s size likely negotiates its own rate, so treat these as the top of the range. On an average bowl Just Salad keeps about $13.47 ordered direct (after card fees) vs $11.08–$11.87 through DoorDash, while the guest pays about $2 more before fees and tip.</p>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <div class="ctlrow">
+      <label for="reg">Weekly regulars moved from DoorDash to the app, per store <output id="regv">100</output></label>
+      <input type="range" id="reg" min="10" max="300" step="10" value="100">
+      <label for="com">DoorDash commission <output id="comv">25%</output></label>
+      <input type="range" id="com" min="15" max="30" step="1" value="25">
+    </div>
+    <div class="tiles mini">
+      <div class="tile"><b id="t1">$1.61</b><span>more kept <strong>per order</strong> when the same bowl is ordered direct</span></div>
+      <div class="tile"><b id="t2">$77</b><span>more kept <strong>per weekly regular</strong> a year (48 orders), plus their name, email and bowl</span></div>
+      <div class="tile"><b id="t3">$0.96M</b><span>a year across <strong>125 stores</strong> at this many regulars per store</span></div>
+    </div>
+    <p class="note">Illustration, not a forecast: average of the three bowls above, card fees at 3%, 48 orders a year. Loyalty is what moves guests: Circana finds members visit the brands they’re enrolled in twice as often as non-members, and Toast finds joining a program lifts a guest’s return rate from 7% to nearly 30%. JS Rewards, relaunched in February 2026, only works through the Just Salad app.</p>
+  </div>
+  <p class="note"><b>Where the leak starts:</b> on Google’s listing for the same Maiden Ln store, “Order online → Pickup” lists DoorDash first, Grubhub second and justsalad.com third, even though justsalad.com is marked “Preferred by business.” Every map-pack win can end in a commissioned order. Making justsalad.com the first option on all 125+ profiles is a quick, cheap fix.</p>
+</section>
+
+<section>
+  <p class="kicker">5 · How this connects to what we shared in August</p>
   <h2>Each finding lands on an idea from our first deck, now with evidence behind it.</h2>
   <div class="cards">
     <div class="card"><span class="tag">Local search &amp; discoverability</span><h3>“On the precipice” of “salad near me.” Confirmed, and the next prize is one level up.</h3><p class="saw">You hold “salad” across all 8 markets. “Healthy lunch,” “healthy food” and “healthy drive-thru” are where warm bowls, market plates and the drive-thrus need to be found.</p></div>
@@ -194,7 +234,7 @@ footer a{color:var(--ink)}
 </section>
 
 <section>
-  <p class="kicker">5 · Where we’d start</p>
+  <p class="kicker">6 · Where we’d start</p>
   <h2>Four moves, in the order we’d test them</h2>
   <div class="panel steps">
     <div class="step"><div><h3>Get every location found for what it actually serves</h3><p>Audit all 125+ Google profiles: one consistent set of categories, menu items, drive-thru and catering attributes, photos and descriptions. Then build location pages that answer “healthy lunch near ___” for each trade area.</p></div></div>
@@ -206,7 +246,7 @@ footer a{color:var(--ink)}
 
 <section class="method">
   <p class="kicker">How we checked</p>
-  <p>Google searches and AI questions were run on November 24, 2026, each naming its location (“near Grand Central,” “Livingston NJ”) so results weren’t personalized to where the searcher sat. Map-pack positions, ratings and review counts are as Google displayed them that day. AI answers vary from run to run and by account, so treat each one as a single observation. A tracked prompt set would turn them into a trend line. No Just Salad data was used; with your numbers (store-level traffic, app and JS Rewards activity) we’d size what each move is worth.</p>
+  <p>Google searches and AI questions were run on November 24, 2026, each naming its location (“near Grand Central,” “Livingston NJ”) so results weren’t personalized to where the searcher sat. Map-pack positions, ratings, review counts, menu prices and Google’s “Order online” options are as displayed that day. AI answers vary from run to run and by account, so treat each one as a single observation. A tracked prompt set would turn them into a trend line. No Just Salad data was used; with your numbers (store-level traffic, app and JS Rewards activity) we’d size what each move is worth.</p>
 </section>
 
 <footer>
@@ -235,6 +275,18 @@ footer a{color:var(--ink)}
       '<div class="line rv"><i style="width:calc('+w2+'% - 90px)"></i><span>'+d[4]+'</span><em>'+d[5].toFixed(1)+'★</em></div></div>';
     el.appendChild(r);
   });
+
+  var D=13.89, DD=15.82;
+  function upd(){
+    var r=+document.getElementById('reg').value, c=+document.getElementById('com').value/100;
+    var gap=D*0.97-DD*(1-c), yr=gap*48, chain=yr*r*125;
+    document.getElementById('regv').textContent=r;
+    document.getElementById('comv').textContent=Math.round(c*100)+'%';
+    document.getElementById('t1').textContent=(gap<0?'−$':'$')+Math.abs(gap).toFixed(2);
+    document.getElementById('t2').textContent='$'+Math.round(yr);
+    document.getElementById('t3').textContent=chain>=1e6?('$'+(chain/1e6).toFixed(2)+'M'):('$'+Math.round(chain/1e3)+'K');
+  }
+  ['reg','com'].forEach(function(id){document.getElementById(id).addEventListener('input',upd)}); upd();
   var root=document.documentElement;
   try{var t=localStorage.getItem('roast-theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
   document.getElementById('theme').addEventListener('click',function(){
