@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Just Salad: Local Search &amp; AI Visibility Snapshot</title>
+<!-- share:start -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="description" content="Just Salad wins &#x27;salad&#x27; in Google and AI, but not &#x27;healthy lunch&#x27;: 8 markets, 11 map packs and 7 AI questions vs Sweetgreen, CAVA and Chopt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROAST">
+<meta property="og:title" content="Just Salad: Local Search &amp; AI Visibility Snapshot">
+<meta property="og:description" content="Just Salad wins &#x27;salad&#x27; in Google and AI, but not &#x27;healthy lunch&#x27;: 8 markets, 11 map packs and 7 AI questions vs Sweetgreen, CAVA and Chopt">
+<meta property="og:url" content="https://npc-0802.github.io/pitches/justsalad-search-ai-snapshot/">
+<meta property="og:image" content="https://npc-0802.github.io/pitches/justsalad-search-ai-snapshot/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ROAST × Just Salad: Local Search &amp; AI Visibility Snapshot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Just Salad: Local Search &amp; AI Visibility Snapshot">
+<meta name="twitter:description" content="Just Salad wins &#x27;salad&#x27; in Google and AI, but not &#x27;healthy lunch&#x27;: 8 markets, 11 map packs and 7 AI questions vs Sweetgreen, CAVA and Chopt">
+<meta name="twitter:image" content="https://npc-0802.github.io/pitches/justsalad-search-ai-snapshot/og.png">
+<!-- share:end -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --ink:#111214; --muted:#5b5e66; --line:#e6e4dc; --panel:#f6f5f0;
+  --yellow:#FFD100; --on-yellow:#111214; --track:#e3e1d8; --ok:#1f7a3a; --miss:#a33a2a;
+  --js:#111214; --rival:#b9b6aa;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#111214; --ink:#f4f3ee; --muted:#a6a79f; --line:#2a2b2f; --panel:#1b1c20; --track:#33343a; --ok:#5cc27a; --miss:#f08a75; --js:#f4f3ee; --rival:#55565c; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#111214; --ink:#f4f3ee; --muted:#a6a79f; --line:#2a2b2f; --panel:#1b1c20; --track:#33343a; --ok:#5cc27a; --miss:#f08a75; --js:#f4f3ee; --rival:#55565c; color-scheme:dark; }
+*{box-sizing:border-box}
+.wrap>*{min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:22px 56px;padding-inline:clamp(16px,3vw,40px);display:grid;gap:28px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wordmark{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.wordmark .roast-logo{height:22px;width:auto;display:block;color:var(--ink)}
+.client-logo{display:block;height:21px;width:auto}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .client-logo{filter:invert(1)}}
+:root[data-theme="dark"] .client-logo{filter:invert(1)}
+.date{font-size:13px;color:var(--muted)}
+h1{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:clamp(28px,3.6vw,46px);line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance;max-width:24ch}
+h2{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.15;margin:0 0 6px;text-wrap:balance;max-width:40ch}
+.kicker{font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.lede{color:var(--muted);max-width:76ch;margin:12px 0 0;font-size:clamp(15px,1.15vw,17px)}
+.sub{color:var(--muted);max-width:78ch;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--panel);border-radius:20px;padding:18px 18px 16px;display:grid;gap:6px;align-content:start}
+.tile b{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(30px,3vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.tile span{font-size:14px;color:var(--muted)}
+.tile span strong{color:var(--ink);font-weight:600}
+.bar{background:var(--yellow);color:var(--on-yellow);border-radius:18px;padding:16px 20px;font-weight:500;max-width:100%}
+.bar b{font-weight:700}
+.panel{background:var(--panel);border-radius:22px;padding:clamp(18px,2.2vw,28px)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-family:"Archivo",sans-serif;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-weight:600;font-size:13px;padding:2px 10px;border-radius:12px;white-space:nowrap}
+.pill.win{background:var(--yellow);color:var(--on-yellow)}
+.pill.in{background:var(--track);color:var(--ink)}
+.pill.out{background:transparent;color:var(--miss);border:1px solid currentColor}
+.muted{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0;max-width:90ch}
+.bars{display:grid;gap:14px}
+.brow{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;align-items:center}
+@media (max-width:560px){.brow{grid-template-columns:1fr;gap:4px}}
+.brow .lbl{font-weight:600;font-size:14px}
+.brow .lbl small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.track{display:grid;gap:4px}
+.line{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.line i{display:block;height:14px;border-radius:7px;min-width:4px}
+.line.js i{background:var(--js)} .line.rv i{background:var(--rival)}
+.line em{font-style:normal;color:var(--muted);white-space:nowrap}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin:0 0 14px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--js)}
+.legend span.rv::before{background:var(--rival)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border-radius:20px;padding:20px;display:grid;gap:8px;align-content:start}
+.card h3{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;line-height:1.2;margin:0}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.card p{margin:0}
+.card .saw{color:var(--muted);font-size:14px}
+.steps{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step::before{counter-increment:s;content:counter(s);font-family:"Archivo",sans-serif;font-weight:900;font-size:22px;width:40px;height:40px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);display:grid;place-items:center}
+.step h3{font-family:"Archivo",sans-serif;font-weight:700;font-size:17px;margin:0 0 4px}
+.step p{margin:0;color:var(--muted);max-width:80ch}
+.method{font-size:13px;color:var(--muted);display:grid;gap:6px;max-width:92ch}
+.method p{margin:0}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="brand">
+  <div class="wordmark"><svg class="roast-logo" fill="currentColor" aria-label="ROAST" role="img" viewBox="0 0 931.89 203.5" xmlns="http://www.w3.org/2000/svg" overflow="hidden"><path d="M30.4 4.59 0 4.59 0 0 93.33 0C128.29 0 166.29 7.45 166.29 50.73 166.29 85.7 123.42 94.87 101.23 97.45L101.23 98.02C136.19 100.89 154.74 108.05 159.3 145.89L163.56 180.86C165.69 197.77 174.2 198.92 179.37 198.92 184.84 198.92 188.79 197.2 191.84 196.05L193.66 199.78C187.58 201.79 179.98 203.51 168.73 203.51 131.64 203.51 129.51 184.88 125.25 151.92L123.12 134.72C120.99 116.66 115.52 100.32 81.17 100.32L61.41 100.32 61.41 198.92 92.42 198.92 92.42 203.51 0 203.51 0 198.92 30.4 198.92 30.4 4.59ZM61.41 95.73 76.61 95.73C112.48 95.73 133.46 83.98 133.46 50.73 133.46 27.8 125.25 4.58 82.08 4.58L61.41 4.58 61.41 95.73Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M293.24 0.32C342.65 0.32 385.63 45.32 385.63 101.91 385.63 158.5 342.65 203.5 293.24 203.5 243.83 203.5 200.85 158.5 200.85 101.91 200.85 45.32 243.83 0.32 293.24 0.32ZM293.24 199.09C345.28 199.09 352.3 138.08 352.3 101.91 352.3 65.74 345.28 4.74 293.24 4.74 241.2 4.74 234.18 65.75 234.18 101.91 234.18 138.07 241.2 199.09 293.24 199.09Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M501.23 135.93 438.66 135.93 424.96 175.38C422.91 180.89 420.57 187.51 420.57 192.19 420.57 196.05 424.08 199.08 433.43 199.08L448.63 199.08 448.63 203.49 388.4 203.49 388.4 199.08 397.76 199.08C406.82 199.08 410.62 198.25 416.18 182.82L480.77 0.32 483.99 0.32 556.81 199.09 581.08 199.09 581.08 203.5 495.42 203.5 495.42 199.09 524.07 199.09 501.24 135.93ZM469.66 48 469.08 48 440.43 131.52 499.78 131.52 469.67 48Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M598 130.7 602.68 130.7C602.68 177.01 631.63 198.78 666.71 198.78 694.78 198.78 714.95 181.97 714.95 157.16 714.95 128.49 699.16 119.95 665.54 114.99 619.64 108.1 598 100.93 598 54.62 598 23.2 619.93 0.32 652.68 0.32 682.79 0.32 694.2 17.14 704.14 17.13 712.17 17.13 711.74 3.58 712.62-2.84217e-14L717.3-2.84217e-14 717.3 64.54 712.62 64.54C709.99 33.12 691.86 4.73 652.69 4.73 627.84 4.73 610.29 20.17 610.29 45.52 610.29 70.87 620.23 75.84 668.76 84.11 711.45 91.28 728.99 104.23 728.99 140.07 728.99 175.91 707.94 203.19 665.55 203.19 636.31 203.19 620.82 188.78 610 188.86 601.37 188.92 602.69 198.82 602.69 203.51L598.01 203.51 598.01 130.7Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M752.96 0 752.96 64.54 757.64 64.54C757.64 24.77 766.71 6.75 804.33 4.79L804.33 147.44 829.12 147.44 829.12 4.41 855.73 4.41 855.73 147.44 880.52 147.44 880.52 4.78C918.11 6.71 927.21 24.7 927.21 64.54L931.89 64.54 931.89 0 752.96 0Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/></svg><span>×</span><img class="client-logo" src="logo.png" alt="Just Salad"></div>
+  <div class="date">Local search &amp; AI visibility snapshot · November 2026 <button class="theme" id="theme" type="button">Light / dark</button></div>
+</header>
+
+<section>
+  <h1>Just Salad wins “salad.” It’s missing from “healthy lunch,” the category its menu and drive-thrus are growing into.</h1>
+  <p class="lede">Most Just Salad customers decide on the spot, often by asking Google Maps or, more and more, an AI assistant. So we checked what each one tells people near your stores: 8 markets on Google, 11 “healthy lunch” map packs and 7 questions to ChatGPT and Google’s AI Mode, set against Sweetgreen, CAVA and Chopt.</p>
+</section>
+
+<section class="tiles" aria-label="Headline numbers">
+  <div class="tile"><b>8 of 8</b><span>markets where Just Salad is in Google’s top 3 for <strong>“salad”</strong>, and #1 in four of them</span></div>
+  <div class="tile"><b>0 of 11</b><span><strong>“healthy lunch”</strong> map packs that show Just Salad, from Grand Central to downtown DC. Sweetgreen made 2.</span></div>
+  <div class="tile"><b>#1</b><span>ChatGPT’s pick for the <strong>most sustainable</strong> fast-casual chain, ahead of Sweetgreen and Chipotle</span></div>
+  <div class="tile"><b>2.7–6.4×</b><span>more Google reviews for <strong>Chopt</strong> than for the nearest Just Salad, at Grand Central, FiDi and Farragut Square</span></div>
+</section>
+
+<div class="bar"><b>Where we’d start:</b> make each of the 125+ locations show up for the healthy, quick lunch it actually serves (warm bowls, market plates, drive-thru, catering), then turn JS Rewards moments into review velocity, and track what AI assistants recommend every month.</div>
+
+<section>
+  <p class="kicker">1 · Google Maps and local results</p>
+  <h2>Search “salad” and Just Salad is in every top 3. Search “healthy lunch” and it’s in none.</h2>
+  <p class="sub">The map pack is the three places Google shows above the regular results. Same neighborhoods, two different searches:</p>
+  <div class="panel scroll">
+    <table>
+      <thead><tr><th>Market</th><th>“salad” + place</th><th>“healthy lunch” + place</th><th>Who wins “healthy lunch”</th></tr></thead>
+      <tbody>
+        <tr><td>Grand Central, NYC</td><td><span class="pill win">#1</span></td><td><span class="pill out">Not shown</span></td><td>CARROT</td></tr>
+        <tr><td>Financial District, NYC</td><td><span class="pill in">#2</span> <span class="muted">behind Sweetgreen</span></td><td><span class="pill out">Not shown</span></td><td>Blue Park Kitchen</td></tr>
+        <tr><td>Livingston, NJ (drive-thru)</td><td><span class="pill win">#1</span></td><td><span class="pill out">Not shown</span></td><td>Salad House</td></tr>
+        <tr><td>Norwalk, CT (drive-thru)</td><td><span class="pill win">#1</span></td><td><span class="pill out">Not shown</span></td><td>The Lime Restaurant</td></tr>
+        <tr><td>Farragut Square, DC</td><td><span class="pill in">#2</span> <span class="muted">behind Sweetgreen</span></td><td><span class="pill out">Not shown</span></td><td>Sweetgreen</td></tr>
+        <tr><td>Orlando, FL</td><td><span class="pill in">#2</span> <span class="muted">behind Greens and Grille</span></td><td><span class="pill out">Not shown</span></td><td>Fresh Kitchen</td></tr>
+        <tr><td>Chicago Loop</td><td><span class="pill in">#2</span> <span class="muted">behind Sweetgreen</span></td><td><span class="pill out">Not shown</span></td><td>Sweetgreen</td></tr>
+        <tr><td>Center City, Philadelphia</td><td><span class="pill win">#1</span></td><td><span class="pill out">Not shown</span></td><td>Real Food Eatery</td></tr>
+      </tbody>
+    </table>
+    <p class="note">“Healthy lunch” map packs also checked for Midtown, Penn Station and downtown DC; Just Salad wasn’t in those either (11 of 11 missing). One bright spot: “healthy food near Grand Central” shows the 485 Lexington store at #3. Another: “healthy drive-thru Livingston NJ” puts Just Salad #1. The same search in Norwalk shows Chick-fil-A, not the Norwalk drive-thru.</p>
+  </div>
+  <p class="note"><b>Why it happens (our read):</b> Google files the same brand differently from store to store. We saw Just Salad listed as “Salad,” “Health Food,” “Restaurant” and even “Health food store,” a retail category. Sweetgreen’s listings use the same healthy-salads-wraps-and-bowls wording everywhere. Consistent categories, menu items and attributes across all 125+ profiles are the cheapest fix on this page.</p>
+</section>
+
+<section>
+  <p class="kicker">2 · AI assistants</p>
+  <h2>AI already tells your best stories: everyday value and sustainability. It misses the healthy lunch around the office.</h2>
+  <p class="sub">Seven questions a real customer might ask, run in ChatGPT and Google’s AI Mode, each naming a place:</p>
+  <div class="panel scroll">
+    <table>
+      <thead><tr><th>Question</th><th>Where</th><th>Just Salad</th><th>What the answer said</th></tr></thead>
+      <tbody>
+        <tr><td>Best salad chains in NYC for a weekday office lunch?</td><td>ChatGPT</td><td><span class="pill in">#2 of 5</span></td><td>Sweetgreen #1. Just Salad is “best value,” and ChatGPT would move it to #1 for anyone buying lunch four or five days a week.</td></tr>
+        <tr><td>Healthy lunch under $15 near Bryant Park?</td><td>ChatGPT</td><td><span class="pill in">#2 of 5</span></td><td>CAVA #1. Suggests alternating CAVA and Just Salad through the week.</td></tr>
+        <tr><td>Most sustainable fast-casual chains in the US?</td><td>ChatGPT</td><td><span class="pill win">#1</span></td><td>Cites the B Corp status, reusable bowl, carbon labels and sustainability “part of the customer experience.”</td></tr>
+        <tr><td>Healthy drive-thru while driving through Norwalk, CT?</td><td>ChatGPT</td><td><span class="pill win">#1</span></td><td>Picks the Norwalk drive-thru, sourced from the opening press release.</td></tr>
+        <tr><td>Healthy fast-casual with a drive-thru in northern NJ?</td><td>Google AI Mode</td><td><span class="pill win">#1</span></td><td>Livingston is the only dedicated healthy drive-thru it names. The rest are Chipotlanes and Panera.</td></tr>
+        <tr><td>Healthy fast lunch near Grand Central for the office?</td><td>Google AI Mode</td><td><span class="pill out">Not named</span></td><td>Little Beet, Blue Park Kitchen, fresh&amp;co, Dill &amp; Parsley, CARROT, though 315 Madison is a 3-minute walk.</td></tr>
+        <tr><td>Healthy catering for a 30-person office lunch in Midtown?</td><td>ChatGPT</td><td><span class="pill out">Not named</span></td><td>SOMA Salads, Dill &amp; Parsley, CAVA, City Roots, 5th &amp; Mad.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Named in 5 of 7, and first in 3. ChatGPT is now also running ads under these answers; meal-delivery and poke brands showed up the day we checked. Paid placement inside AI answers has reached the category.</p>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">3 · Reviews</p>
+  <h2>Ratings are strong. Review volume falls behind wherever Chopt is the neighbor.</h2>
+  <p class="sub">Google review counts for the Just Salad and the strongest nearby rival in each trade area. Review count is one of the signals Google uses to rank the map pack.</p>
+  <div class="panel">
+    <div class="legend"><span>Just Salad</span><span class="rv">Nearest rival</span></div>
+    <div class="bars" id="bars"></div>
+    <p class="note">Where the neighbor is Sweetgreen (Chicago, Philadelphia), Just Salad is level or ahead. New stores start at zero. DC’s 1919 Pennsylvania Ave already rates 4.9, so the launch window is the moment to build volume.</p>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">4 · How this connects to what we shared in August</p>
+  <h2>Each finding lands on an idea from our first deck, now with evidence behind it.</h2>
+  <div class="cards">
+    <div class="card"><span class="tag">Local search &amp; discoverability</span><h3>“On the precipice” of “salad near me.” Confirmed, and the next prize is one level up.</h3><p class="saw">You hold “salad” across all 8 markets. “Healthy lunch,” “healthy food” and “healthy drive-thru” are where warm bowls, market plates and the drive-thrus need to be found.</p></div>
+    <div class="card"><span class="tag">Loyalty is a habit</span><h3>AI already sells Just Salad as the habit pick.</h3><p class="saw">ChatGPT’s reason for ranking Just Salad first for daily buyers is price over a month. That’s the habit loop from the deck. The job is to make every assistant tell it, and to make JS Rewards the cue.</p></div>
+    <div class="card"><span class="tag">First-party data &amp; trust signals</span><h3>The reusable bowl and JS Rewards can earn reviews, not just repeat visits.</h3><p class="saw">In our Bitstamp work, a review prompt timed to a happy moment drove +736% in 5-star ratings. A reward redemption or bowl reuse is that moment for Just Salad.</p></div>
+    <div class="card"><span class="tag">Geo-targeted launches</span><h3>New stores and drive-thrus are where visibility is won or lost.</h3><p class="saw">Opening weeks already run $5 meal days. Pairing them with profile setup, a location page and a review push turns the LEON-style proximity playbook into lasting map-pack rank.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">5 · Where we’d start</p>
+  <h2>Four moves, in the order we’d test them</h2>
+  <div class="panel steps">
+    <div class="step"><div><h3>Get every location found for what it actually serves</h3><p>Audit all 125+ Google profiles: one consistent set of categories, menu items, drive-thru and catering attributes, photos and descriptions. Then build location pages that answer “healthy lunch near ___” for each trade area.</p></div></div>
+    <div class="step"><div><h3>Turn JS Rewards moments into review velocity</h3><p>Ask for a review in the app right after a reward unlocks or a bowl gets reused. Test it in a handful of stores, read the lift in review count and map-pack rank, then roll it out.</p></div></div>
+    <div class="step"><div><h3>Own “healthy drive-thru” before anyone else does</h3><p>Every new drive-thru gets a profile set up for the drive-thru, a location page, local PR and launch-week reviews. Today, AI names Just Salad as the healthy drive-thru while the Norwalk map pack doesn’t.</p></div></div>
+    <div class="step"><div><h3>Track AI answers like a channel</h3><p>A fixed set of customer questions across ChatGPT, Google AI Mode and Perplexity, by market, measured monthly against Sweetgreen, CAVA and Chopt. Start with the two gaps above: office lunch and office catering.</p></div></div>
+  </div>
+</section>
+
+<section class="method">
+  <p class="kicker">How we checked</p>
+  <p>Google searches and AI questions were run on November 24, 2026, each naming its location (“near Grand Central,” “Livingston NJ”) so results weren’t personalized to where the searcher sat. Map-pack positions, ratings and review counts are as Google displayed them that day. AI answers vary from run to run and by account, so treat each one as a single observation. A tracked prompt set would turn them into a trend line. No Just Salad data was used; with your numbers (store-level traffic, app and JS Rewards activity) we’d size what each move is worth.</p>
+</section>
+
+<footer>
+  <span>Prepared by ROAST · weareroast.com</span>
+  <span>Questions? <a href="mailto:hello@weareroast.com">hello@weareroast.com</a></span>
+</footer>
+
+</div>
+<script>
+(function(){
+  var data=[
+    ["Farragut Square, DC","vs Chopt",148,4.9,945,4.8],
+    ["Grand Central, NYC","vs Chopt",195,4.3,518,4.8],
+    ["Financial District, NYC","vs Chopt",331,4.5,904,4.9],
+    ["Livingston, NJ","vs Salad House",203,4.4,337,4.6],
+    ["Chicago Loop","vs Sweetgreen",430,4.7,334,4.1],
+    ["Center City, Philadelphia","vs Sweetgreen",575,4.4,561,4.3]
+  ];
+  var max=Math.max.apply(null,data.map(function(d){return Math.max(d[2],d[4])}));
+  var el=document.getElementById('bars');
+  data.forEach(function(d){
+    var r=document.createElement('div');r.className='brow';
+    var w1=(d[2]/max*100).toFixed(1), w2=(d[4]/max*100).toFixed(1);
+    r.innerHTML='<div class="lbl">'+d[0]+'<small>'+d[1]+'</small></div>'+
+      '<div class="track"><div class="line js"><i style="width:calc('+w1+'% - 90px)"></i><span>'+d[2]+'</span><em>'+d[3].toFixed(1)+'★</em></div>'+
+      '<div class="line rv"><i style="width:calc('+w2+'% - 90px)"></i><span>'+d[4]+'</span><em>'+d[5].toFixed(1)+'★</em></div></div>';
+    el.appendChild(r);
+  });
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('roast-theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var n=dark?'light':'dark'; root.setAttribute('data-theme',n);
+    try{localStorage.setItem('roast-theme',n);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
