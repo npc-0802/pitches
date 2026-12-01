@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CarGurus Search-Value Calculator</title>
+<title>CarGurus Total Search Calculator</title>
 <!-- share:start -->
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="description" content="What ranking near the top for the searches CarGurus almost wins is worth in marketplace revenue, by phase.">
+<meta name="description" content="What winning more of search organically and paying less per lead in Google Ads is worth to CarGurus, by phase.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ROAST">
-<meta property="og:title" content="CarGurus Search-Value Calculator">
-<meta property="og:description" content="What ranking near the top for the searches CarGurus almost wins is worth in marketplace revenue, by phase.">
+<meta property="og:title" content="CarGurus Total Search Calculator">
+<meta property="og:description" content="What winning more of search organically and paying less per lead in Google Ads is worth to CarGurus, by phase.">
 <meta property="og:url" content="https://npc-0802.github.io/pitches/cargurus-search-value-calculator/">
 <meta property="og:image" content="https://npc-0802.github.io/pitches/cargurus-search-value-calculator/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ROAST × CarGurus: Search-Value Calculator">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CarGurus Search-Value Calculator">
-<meta name="twitter:description" content="What ranking near the top for the searches CarGurus almost wins is worth in marketplace revenue, by phase.">
+<meta name="twitter:title" content="CarGurus Total Search Calculator">
+<meta name="twitter:description" content="What winning more of search organically and paying less per lead in Google Ads is worth to CarGurus, by phase.">
 <meta name="twitter:image" content="https://npc-0802.github.io/pitches/cargurus-search-value-calculator/og.png">
 <!-- share:end -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Public+Sans:wght@400;500;600&display=swap">
@@ -97,6 +97,8 @@ td:last-child,th:last-child{text-align:right;font-weight:700}
 .foot{font-size:13px;color:var(--muted);max-width:110ch;display:grid;gap:6px}
 .foot a{color:var(--ink)}
 @media (min-width:901px){.result{position:sticky;top:16px}}
+.result .big{font-size:clamp(40px,4.6vw,68px);overflow-wrap:anywhere}
+.result .stat .v{font-size:clamp(18px,1.9vw,26px)}
 .wordmark{flex-wrap:wrap;row-gap:6px}.wordmark .client-logo{height:22px;width:auto;display:block;color:var(--ink)}
 /* layout-guard:start: roast-deck-kit/layout_guard.py; re-run it instead of editing */
 .grid>*,.result>*,.stats>*,.bar>*,.funnel>*,.keys>*{min-width:0}
@@ -121,46 +123,54 @@ td:last-child,th:last-child{text-align:right;font-weight:700}
   </div>
 
   <div>
-    <h1>What ranking near the top for the searches CarGurus almost wins is worth in revenue</h1>
-    <p class="lede">CarGurus wins the long tail of car searches, but 7,570 model searches of 1,000+ a month (~39M searches) sit at #4–6, where it earns about a third of the clicks a #2 ranking gets. For “used cars” (369K searches a month) it buys 84% of its clicks (Similarweb, US). Pick how much of the plan to model (we recommend all three phases; past them, each $1 returns much less), then replace our placeholder with your own value per visit.</p>
+    <h1>What winning more of search, and paying less for the rest, is worth to CarGurus</h1>
+    <p class="lede">CarGurus pays ~$13.7M a month in Google Ads (Similarweb, modeled) for a quarter of its visits, and a paid visit cost $0.91 in August, up from $0.78 in June. Meanwhile 7,570 model searches of 1,000+ a month sit at #4–6, and 84% of its clicks on “used cars” are ads. Pick how much of the organic plan to model (we recommend all four phases), set the paid program’s rates, then replace our placeholders with your own lead rate and value per visit.</p>
   </div>
 
   <div class="grid">
     <section class="panel" aria-label="Assumptions">
       <div class="sect" style="border-top:0;padding-top:0">New visits a month once the work is live (by month 12)</div>
-      <div class="ctl"><div class="row"><label for="nm">New visits from model pages moved up to #2</label><output id="nmOut" for="nm">200,461</output></div><input type="range" id="nm" min="0" max="600000" step="1" value="200461"><div class="why">7,570 make, model and trim searches sit at #4–6 today. Moving a fifth of their clicks to #2 adds ~200K visits, at the click rates CarGurus already earns (Similarweb, non-branded, 92% under an AI Overview).</div></div>
-      <div class="ctl"><div class="row"><label for="hv">New visits from national hubs and car-value pages</label><output id="hvOut" for="hv">49,878</output></div><input type="range" id="hv" min="0" max="150000" step="1" value="49878"><div class="why">“Used cars”, “used cars for sale”, “cars for sale” and six more: ~988K searches a month; “how much is my car worth” and 14 more: ~266K. Counted at #2.</div></div>
-      <div class="ctl"><div class="row"><label for="en">New visits from enthusiast and collector pages</label><output id="enOut" for="en">58,685</output></div><input type="range" id="en" min="0" max="200000" step="1" value="58685"><div class="why">The M340i, GT-R and 720S pages grew 100–500% in a year (Ahrefs). Extending the template adds 10% to the ~587K visits a month those pages draw.</div></div>
-      <div class="ctl"><div class="row"><label for="ai">New AI-assistant visits a month</label><output id="aiOut" for="ai">112,379</output></div><input type="range" id="ai" min="0" max="400000" step="1" value="112379"><div class="band" id="aiBand"></div><div class="why">ChatGPT, Perplexity, Gemini and Copilot send ~338K visits a month, 0.56% of visits; Edmunds gets 1.13% (Similarweb, directional). We count a third of that gap. AI visits are worth 1.5x: they arrive with a recommendation.</div></div>
+      <div class="ctl"><div class="row"><label for="nm">New visits from model pages moved up to #2</label><output id="nmOut" for="nm">250,577</output></div><input type="range" id="nm" min="0" max="600000" step="1" value="250577"><div class="why">7,570 make, model and trim searches sit at #4–6 today. Moving a fifth of their clicks to #2 adds ~251K visits, at the click rates CarGurus already earns (Similarweb, non-branded, 92% under an AI Overview).</div></div>
+      <div class="ctl"><div class="row"><label for="hv">New visits from national hubs and car-value pages</label><output id="hvOut" for="hv">95,729</output></div><input type="range" id="hv" min="0" max="150000" step="1" value="95729"><div class="why">“Used cars”, “used cars for sale”, “cars for sale” and six more: ~988K searches a month; “how much is my car worth” and 14 more: ~266K. Counted at #2.</div></div>
+      <div class="ctl"><div class="row"><label for="en">New visits from enthusiast and collector pages</label><output id="enOut" for="en">146,712</output></div><input type="range" id="en" min="0" max="200000" step="1" value="146712"><div class="why">The M340i, GT-R and 720S pages grew 100–500% in a year (Ahrefs). Extending the template adds 10% to the ~587K visits a month those pages draw.</div></div>
+      <div class="ctl"><div class="row"><label for="ai">New AI-assistant visits a month</label><output id="aiOut" for="ai">224,758</output></div><input type="range" id="ai" min="0" max="400000" step="1" value="224758"><div class="band" id="aiBand"></div><div class="why">ChatGPT, Perplexity, Gemini and Copilot send ~338K visits a month, 0.56% of visits; Edmunds gets 1.13% (Similarweb, directional). We count a third of that gap. AI visits are worth 1.5x: they arrive with a recommendation.</div></div>
       <div class="sect">Your rate (a placeholder until CarGurus shares its own)</div>
       <div class="ctl"><div class="row"><label for="vv">Revenue per extra visit</label><output id="vvOut" for="vv">$0.83</output></div><input type="range" id="vv" min="0.4" max="1.6" step="0.01" value="0.83"><div class="why">US revenue per US session, Q2 2026 (10-Q: $226.3M ÷ 272M sessions). You pay ~$0.85 a visit in Google Ads, so a new visit is likely worth more to you than this.</div></div>
+      <div class="sect">Leads and the paid program (placeholders until a holdout and your numbers)</div>
+      <div class="ctl"><div class="row"><label for="lr">Visits that send a dealer a lead</label><output id="lrOut" for="lr">3%</output></div><input type="range" id="lr" min="0.005" max="0.1" step="0.005" value="0.03"><div class="why">CarGurus doesn’t publish its lead rate; 3% is our placeholder. It sets every lead count and cost per lead below.</div></div>
+      <div class="ctl"><div class="row"><label for="bc">Own-name ad spend cut after the holdout</label><output id="bcOut" for="bc">50%</output></div><input type="range" id="bc" min="0" max="1" step="0.05" value="0.5"><div class="why">CarGurus buys ~1.0M clicks a month on its own name (~$777K at Similarweb’s CPCs) and ranks #1 for it. The holdout sets this: we cut where no rival bids.</div></div>
+      <div class="ctl"><div class="row"><label for="br">Own-name clicks that still arrive through the #1 result</label><output id="brOut" for="br">80%</output></div><input type="range" id="br" min="0" max="1" step="0.05" value="0.8"><div class="why">Measured by the eight-week holdout in matched markets. The rest are leads the cut loses, counted below.</div></div>
+      <div class="ctl"><div class="row"><label for="tr">Other paid spend trimmed as waste</label><output id="trOut" for="tr">2%</output></div><input type="range" id="tr" min="0" max="0.1" step="0.005" value="0.02"><div class="why">Search terms and placements that don’t send leads: negatives, match types and bids, from month 2.</div></div>
+      <div class="ctl"><div class="row"><label for="lp">Lead-rate lift on tested paid landing pages</label><output id="lpOut" for="lp">5%</output></div><input type="range" id="lp" min="0" max="0.3" step="0.01" value="0.05"><div class="why">Category and metro pages that ~30% of non-brand paid visits land on, two tests a month from month 3.</div></div>
+      <label class="why" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="paidOn" checked> Include the paid efficiency program (~$221K a year)</label>
       <div class="presets" role="group" aria-label="Scenarios tied to the plan">
-        <button class="preset" type="button" data-i="0" data-fee="67616" data-p="50115,0,0,0,0.83"><b>Phase 1 only: fix the model pages</b>Template fixes on the model pages that sit at #4–6, tested on a first group; national pages that stop pointing to one town · ~$68K in year one</button><button class="preset" type="button" data-i="1" data-fee="242985" data-p="200461,49878,0,0,0.83"><b>Phases 1 and 2: + national pages and car value</b>The fixes rolled out to a fifth of the near-miss searches; national “used cars” hubs; car-value and sell-my-car pages · ~$243K in year one</button><button class="preset" type="button" data-i="2" data-fee="448185" data-p="200461,49878,58685,112379,0.83" aria-pressed="true"><b>All three phases: + enthusiast pages and AI answers (recommended)</b>The enthusiast template for 150 more models, deal data AI can quote, data stories and Reddit · ~$448K in year one</button>
+        <button class="preset" type="button" data-i="0" data-fee="67616" data-p="50115,0,0,0"><b>Phase 1 only: fix the model pages</b>Template fixes on the model pages that sit at #4–6, tested on a first group; national pages that stop pointing to one town · ~$68K in year one</button><button class="preset" type="button" data-i="1" data-fee="242985" data-p="200461,49878,0,0"><b>Phases 1 and 2: + national pages and car value</b>The fixes rolled out to a fifth of the near-miss searches; national “used cars” hubs; car-value and sell-my-car pages · ~$243K in year one</button><button class="preset" type="button" data-i="2" data-fee="448187" data-p="200461,49878,58685,112379"><b>All three phases: + enthusiast pages and AI answers</b>The enthusiast template for 150 more models, deal data AI can quote, data stories and Reddit · ~$448K in year one</button><button class="preset" type="button" data-i="3" data-fee="979200" data-p="250577,95729,146712,224758" aria-pressed="true"><b>All four phases: + the head terms (recommended)</b>Authority and eight PR campaigns for “used cars” and the head terms, enthusiast pages for every model, comparison pages · ~$979K in year one</button>
       </div>
     </section>
 
     <section class="result" aria-live="polite" aria-label="Outcome">
       <div>
-        <div class="label">New marketplace revenue a year, once the work is live</div>
-        <div class="big" id="rev">$4,756,821</div>
+        <div class="label">Value a year by month 12: new revenue + ads saved</div>
+        <div class="big" id="rev">$17,160,435</div>
         <div class="sub" id="revSub"></div>
       </div>
       <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div class="stat"><div class="v" id="vis">0</div><div class="l">new visits a month</div></div>
-        <div class="stat"><div class="v" id="revm">$0</div><div class="l">new revenue a month</div></div>
-        <div class="stat"><div class="v" id="roi">$0</div><div class="l">revenue per $1 of plan</div></div>
-        <div class="stat"><div class="v" id="peq">$0</div><div class="l">same Google visits in ads, a month</div></div>
+        <div class="stat"><div class="v" id="leads">0</div><div class="l">more search leads a month</div></div>
+        <div class="stat"><div class="v" id="save">$0</div><div class="l">less in ads a month</div></div>
+        <div class="stat"><div class="v" id="cpl">$0</div><div class="l">cost per search lead, today → month 12</div></div>
+        <div class="stat"><div class="v" id="roi">$0</div><div class="l">value per $1 of plan</div></div>
       </div>
       <div class="bars">
-        <div class="t">Revenue a year by source</div>
+        <div class="t">Value a year by source</div>
         <div class="bar"><span>Model pages at #2</span><div class="fill"><i id="b0"></i></div><span class="n" id="n0">0</span></div>
         <div class="bar"><span>National hubs &amp; car value</span><div class="fill"><i id="b1"></i></div><span class="n" id="n1">0</span></div>
         <div class="bar"><span>Enthusiast pages</span><div class="fill"><i id="b2"></i></div><span class="n" id="n2">0</span></div>
         <div class="bar"><span>AI answers</span><div class="fill"><i id="b3"></i></div><span class="n" id="n3">0</span></div>
+        <div class="bar"><span>Paid: ads saved &amp; leads</span><div class="fill"><i id="b4"></i></div><span class="n" id="n4">0</span></div>
       </div>
       <div class="tscroll">
       <table aria-label="Sensitivity to revenue per visit">
-        <thead><tr><th>If a new visit is worth</th><th>Revenue / mo</th><th>Revenue / yr</th></tr></thead>
+        <thead><tr><th>If a new visit is worth</th><th>Value / mo</th><th>Value / yr</th></tr></thead>
         <tbody id="sens"></tbody>
       </table>
       </div>
@@ -169,12 +179,12 @@ td:last-child,th:last-child{text-align:right;font-weight:700}
 
   <div class="inaction">
     <h2>What's at stake</h2>
-    <p>People search “used cars”, “used cars for sale” and “cars for sale” ~<b>988K</b> times a month (Similarweb, US). On Dec 1, 2026, Google’s page one for “used cars” (Lexington, MA) had Cars.com first and Autotrader, Carfax, Kelley Blue Book and TrueCar below it; cargurus.com was there only as an ad, and 84% of CarGurus’ clicks on the term are bought. For “how much is my car worth”, Google’s AI names Kelley Blue Book, Edmunds and Carfax, and CarGurus ranks #7. Asked whether a used RAV4 was a good deal, ChatGPT built its own deal scale from Edmunds listings and didn’t cite CarGurus. Google Ads cost per visit rose from $0.78 to $0.91 between June and August (Similarweb). At these rates the plan you pick is worth about <b id="perMonth">$0</b> a month in revenue once the work is live.</p>
+    <p>People search “used cars”, “used cars for sale” and “cars for sale” ~<b>988K</b> times a month (Similarweb, US). On Dec 1, 2026, Google’s page one for “used cars” (Lexington, MA) had Cars.com first and Autotrader, Carfax, Kelley Blue Book and TrueCar below it; cargurus.com was there only as an ad, and 84% of CarGurus’ clicks on the term are bought. For “how much is my car worth”, Google’s AI names Kelley Blue Book, Edmunds and Carfax, and CarGurus ranks #7. Asked whether a used RAV4 was a good deal, ChatGPT built its own deal scale from Edmunds listings and didn’t cite CarGurus. Google Ads cost per visit rose from $0.78 to $0.91 between June and August (Similarweb), above the ~$0.83 an average visit earns. Paid search visits rose from ~11.5M to ~15.1M a month in a year. At these rates the plan you pick is worth about <b id="perMonth">$0</b> a month by month 12, in new revenue and ads saved.</p>
   </div>
 
   <div class="foot">
     <div>Sources: Similarweb (US, Jun–Aug 2026: website keywords, rank distribution, search performance, marketing channels and AI referrals for cargurus.com, edmunds.com, cars.com, autotrader.com, carfax.com, kbb.com; modeled, AI referrals directional); Ahrefs (Sep 30, 2026; modeled); CarGurus Q2 2026 10-Q (US revenue $226.3M, US average monthly sessions 90.8M); live Google (US, signed in, Lexington MA) and ChatGPT (logged out) checks, Dec 1, 2026 (results vary by account, location and over time).</div>
-    <div>Formula: new revenue a month = (model-page visits + hub and car-value visits + enthusiast visits + AI visits × 1.5) × revenue per visit, counted by month 12, not as a ramped year. Model-page visits = searches × (the click rate at #2 − the click rate at today’s #4–6), with CarGurus’ own observed click rates. Same Google visits in ads = the Google visits × $0.85 (CarGurus’ Similarweb cost per paid visit, Jun–Aug 2026). Revenue per $1 of plan = the total ÷ draft fees for the phases picked (ROAST 2026 US rate card + 15% project management, tracking tools and PR costs at cost: Phase 1 only ~$68K, Phases 1 and 2 ~$243K, all three ~$448K). Revenue, not margin. Not counted: the brand-ad savings a holdout test could show.</div>
+    <div>Formula: new revenue a month = (model-page visits + hub and car-value visits + enthusiast visits + AI visits × 1.5) × revenue per visit, counted by month 12, not as a ramped year. Model-page visits = searches × (the click rate at #2 − the click rate at today’s #4–6), with CarGurus’ own observed click rates. Same Google visits in ads = the Google visits × $0.85 (CarGurus’ Similarweb cost per paid visit, Jun–Aug 2026). Revenue per $1 of plan = the total ÷ draft fees for the phases picked (ROAST 2026 US rate card + 15% project management, tracking tools and PR costs at cost: Phase 1 only ~$68K, Phases 1 and 2 ~$243K, all three ~$448K, all four ~$979K; the paid program ~$221K). Revenue, not margin. Paid program: ads saved a month = own-name spend × cut + other spend × trim; leads lost = own-name clicks × cut × (1 − recovered) × lead rate; leads added = non-brand paid visits × 30% × lead rate × lift; a lead is worth revenue per visit ÷ lead rate. Cost per search lead = (ad spend − ads saved + our monthly fees) ÷ search leads (organic, paid and AI visits × lead rate). Spend and clicks are Similarweb’s models (Aug 2026): ask us to swap in yours.</div>
     <div>Part of the ROAST × CarGurus search and AI proposal, December 2026.</div>
   </div>
 </div>
@@ -182,44 +192,56 @@ td:last-child,th:last-child{text-align:right;font-weight:700}
 <script>
 (function(){
   const $=id=>document.getElementById(id);
-  const C={"FEES": [67616, 242985, 448185], "AI_REL": 1.5, "AI_TODAY": 337843, "CPV": 0.85, "MOMENTS": [["2027-02-01", "tax-refund season"], ["2027-03-15", "the spring buying season"], ["2027-09-01", "model-year turnover"]]};
-  const ids=["nm", "hv", "en", "ai", "vv"];
+  const C={"FEES": [67616, 242985, 448187, 979200], "AI_REL": 1.5, "AI_TODAY": 337843, "CPV": 0.85, "P1": 67616, "PAID_FEE": 221283, "SPEND": 13728024, "BRAND_SPEND": 777302, "BRAND_CLICKS": 993593, "NB_VISITS": 14121325, "LP_SHARE": 0.3, "VISITS_TODAY": 36929922, "PAID_VISITS": 15114918, "MOMENTS": [["2027-02-01", "tax-refund season"], ["2027-03-15", "the spring buying season"], ["2027-09-01", "model-year turnover"]]};
+  const ids=["nm", "hv", "en", "ai", "vv", "lr", "bc", "br", "tr", "lp"];
   const els=ids.map($);
   const fmtI=n=>Math.round(n).toLocaleString('en-US');
   const fmtD=n=>'$'+Math.round(n).toLocaleString('en-US');
   const fmtK=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e4?'$'+Math.round(n/1e3)+'K':fmtD(n);
   const fmtD2=n=>'$'+n.toFixed(2);
   const presets=[...document.querySelectorAll('.preset')];
-  let active=2;
+  let active=3;
   const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const next=C.MOMENTS.map(([d,t])=>[new Date(d+'T00:00:00'),t]).find(([d])=>d>=today);
   if(next){$('days').textContent=Math.ceil((next[0]-today)/86400000);$('dayslabel').textContent=`days until ${next[1]} (${next[0].toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})})`;}
   function model(v){
+    const paid=$('paidOn').checked;
     const parts=[v.nm*v.vv*12, v.hv*v.vv*12, v.en*v.vv*12, v.ai*C.AI_REL*v.vv*12];
-    const rev=parts.reduce((a,b)=>a+b,0);
-    return {rev,parts,vis:v.nm+v.hv+v.en+v.ai,peq:(v.nm+v.hv+v.en)*C.CPV};
+    const org=parts.reduce((a,b)=>a+b,0);
+    const save=paid?C.BRAND_SPEND*v.bc+(C.SPEND-C.BRAND_SPEND)*v.tr:0;
+    const lost=paid?C.BRAND_CLICKS*v.bc*(1-v.br)*v.lr:0, added=paid?C.NB_VISITS*C.LP_SHARE*v.lr*v.lp:0;
+    const paidVal=save*12+(added-lost)*(v.vv/v.lr)*12;
+    parts.push(paidVal);
+    const orgLeads=(v.nm+v.hv+v.en+v.ai*C.AI_REL)*v.lr, today=C.VISITS_TODAY*v.lr;
+    const fee=C.FEES[active]+(paid?C.PAID_FEE:0), feeMo=(C.FEES[active]-C.P1)/11+(paid?C.PAID_FEE/12:0);
+    return {rev:org+paidVal,parts,org,save,leads:orgLeads+added-lost,fee,cpl0:C.SPEND/today,
+             cpl12:(C.SPEND-save+feeMo)/(today+orgLeads+added-lost),vis:v.nm+v.hv+v.en+v.ai};
   }
   function vals(){const v={};ids.forEach((k,i)=>v[k]=+els[i].value);return v;}
   function render(){
     const v=vals(), o=model(v);
     $('nmOut').value=fmtI(v.nm); $('hvOut').value=fmtI(v.hv); $('enOut').value=fmtI(v.en); $('aiOut').value=fmtI(v.ai);
     $('vvOut').value=fmtD2(v.vv);
+    const pc=x=>(Math.round(x*1000)/10)+'%';
+    ['lr','bc','br','tr','lp'].forEach(k=>$(k+'Out').value=pc(v[k]));
     $('aiBand').textContent=`${fmtI(C.AI_TODAY+v.ai)} AI visits a month in all, from ~${fmtI(C.AI_TODAY)} today`;
     $('rev').textContent=fmtD(o.rev);
-    $('revSub').textContent=`${fmtI(o.vis)} more visits a month by month 12, at ${fmtD2(v.vv)} of revenue each (AI visits at ${C.AI_REL}x).`;
-    $('vis').textContent=fmtI(o.vis); $('revm').textContent=fmtK(o.rev/12);
-    const fee=C.FEES[active]; $('roi').textContent=fee&&o.rev?fmtD2(o.rev/fee):'—';
-    $('peq').textContent=fmtK(o.peq);
+    $('revSub').textContent=`${fmtK(o.org)} of new revenue from ${fmtI(o.vis)} more visits a month, plus ${fmtK(o.rev-o.org)} from the paid program.`;
+    $('leads').textContent='+'+fmtI(o.leads); $('save').textContent=fmtK(o.save);
+    $('cpl').textContent=fmtD2(o.cpl0)+' → '+fmtD2(o.cpl12);
+    $('roi').textContent=o.fee&&o.rev?fmtD2(o.rev/o.fee):'—';
     const mx=Math.max(...o.parts,1)*1.08;
     o.parts.forEach((y,i)=>{$('b'+i).style.width=(y/mx*100)+'%';$('n'+i).textContent=fmtK(y);});
+    $('b4').parentElement.parentElement.style.display=$('paidOn').checked?'':'none';
     $('sens').innerHTML=[Math.max(0.4,v.vv-0.25),v.vv,Math.min(1.6,v.vv+0.25)].map(c=>{const m=model(Object.assign({},v,{vv:c}));return `<tr><td>${fmtD2(c)}</td><td>${fmtD(m.rev/12)}</td><td>${fmtD(m.rev)}</td></tr>`;}).join('');
     $('perMonth').textContent=fmtD(o.rev/12);
     presets.forEach(pr=>{const q=pr.dataset.p.split(',').map(Number);pr.setAttribute('aria-pressed',String(q.slice(0,4).every((z,k)=>Math.abs(z-(+els[k].value))<1e-9)));});
-    try{localStorage.setItem('cargurus-search-calc',JSON.stringify(els.map(e=>e.value)));}catch(e){}
+    try{localStorage.setItem('cargurus-total-search-calc',JSON.stringify(els.map(e=>e.value)));}catch(e){}
   }
   els.forEach(el=>el.addEventListener('input',render));
+  $('paidOn').addEventListener('change',render);
   presets.forEach(pr=>pr.addEventListener('click',()=>{const q=pr.dataset.p.split(',');[0,1,2,3].forEach(k=>els[k].value=q[k]);active=+pr.dataset.i;render();}));
-  try{if(location.hash==='#saved'){const s=JSON.parse(localStorage.getItem('cargurus-search-calc'));if(Array.isArray(s)&&s.length===els.length){els.forEach((el,k)=>el.value=s[k]);}}}catch(e){}
+  try{if(location.hash==='#saved'){const s=JSON.parse(localStorage.getItem('cargurus-total-search-calc'));if(Array.isArray(s)&&s.length===els.length){els.forEach((el,k)=>el.value=s[k]);}}}catch(e){}
   render();
 })();
 </script>
