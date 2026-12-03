@@ -63,6 +63,7 @@ Interactive pages that accompany ROAST pitch decks. Static HTML, served with Git
 | TCL 2027 Growth Calculator — what fixing the us.tcl.com migration, building TCL's TV and Home Comfort category pages and winning AI answers are worth in 2027 DTC revenue, by phase (three phases, all recommended), per $1 of plan | `tcl-2027-growth-calculator/` |
 | Meridia One-Site Break-Even Calculator — when moving Meridia Living's 32 property sites onto meridialiving.com pays for itself against buying the same growth with ads: break-even month, three-year saving, the organic gain it needs and what's at risk, moving in three waves (recommended) or all at once | `meridia-one-site-breakeven-calculator/` |
 | Vivobarefoot Order-Value Calculator — what fixing the product facts Google and AI read, building the category pages shoppers search for and winning the sources AI quotes is worth in new US online orders and sales, by phase | `vivobarefoot-order-value-calculator/` |
+| Sensible Care New-Patient Calculator — what the 2027 plan is worth in new patients and what each one costs: $450K of paid media at $300 per completed first visit, plus search and AI answers, with ROAST's fee at any media level | `sensiblecare-new-patient-calculator/` |
 
 ## Favicon and link previews
 

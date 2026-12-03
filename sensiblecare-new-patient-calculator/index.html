@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sensible Care New-Patient Calculator</title>
+<!-- share:start -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="description" content="What the 2027 plan is worth in new patients and what each one costs: $450K of paid media at $300 per completed first visit, plus search and AI answers, with fees at any media level.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROAST">
+<meta property="og:title" content="Sensible Care New-Patient Calculator">
+<meta property="og:description" content="What the 2027 plan is worth in new patients and what each one costs: $450K of paid media at $300 per completed first visit, plus search and AI answers, with fees at any media level.">
+<meta property="og:url" content="https://npc-0802.github.io/pitches/sensiblecare-new-patient-calculator/">
+<meta property="og:image" content="https://npc-0802.github.io/pitches/sensiblecare-new-patient-calculator/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ROAST × Sensible Care: New-Patient Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sensible Care New-Patient Calculator">
+<meta name="twitter:description" content="What the 2027 plan is worth in new patients and what each one costs: $450K of paid media at $300 per completed first visit, plus search and AI answers, with fees at any media level.">
+<meta name="twitter:image" content="https://npc-0802.github.io/pitches/sensiblecare-new-patient-calculator/og.png">
+<!-- share:end -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --ink:#111214; --muted:#5b5e66; --line:#e6e4dc; --panel:#f6f5f0;
+  --yellow:#FFD100; --yellow-deep:#e6bc00; --on-yellow:#111214; --on-yellow-muted:#4a4630;
+  --track:#e3e1d8; --ok:#1f7a3a;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#111214; --ink:#f4f3ee; --muted:#a6a79f; --line:#2a2b2f; --panel:#1b1c20; --track:#33343a; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#111214; --ink:#f4f3ee; --muted:#a6a79f; --line:#2a2b2f; --panel:#1b1c20; --track:#33343a; color-scheme:dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1440px;margin:0 auto;padding-block:22px 44px;padding-inline:clamp(16px,3vw,40px);display:grid;gap:22px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:6px;flex-wrap:wrap}
+.wordmark{display:flex;align-items:center;gap:12px}.wordmark .roast-logo{height:22px;width:auto;display:block;color:var(--ink)}
+.wordmark span{font-family:"Public Sans",sans-serif;font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0}
+.deadline{font-size:13px;color:var(--muted);text-align:right}
+.deadline b{color:var(--ink);font-variant-numeric:tabular-nums}
+h1{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,46px);line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance;max-width:26ch}
+.lede{color:var(--muted);max-width:78ch;margin:8px 0 0;font-size:clamp(14px,1.1vw,16px)}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border-radius:22px;padding:clamp(18px,2vw,28px) clamp(18px,2vw,28px) 10px;min-width:0;overflow:hidden}
+.ctl{display:grid;gap:8px;padding-block:14px;border-top:1px solid var(--line)}
+.ctl:first-child{border-top:0;padding-top:2px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ctl label{font-weight:600}
+.ctl output{font-family:"Archivo",sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.ctl output small{font-family:"Public Sans",sans-serif;font-weight:500;font-size:13px;color:var(--muted);margin-left:8px}
+.ctl .why{font-size:13px;color:var(--muted);max-width:72ch}
+.sect{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:16px;border-top:1px solid var(--line)}
+.band{font-size:13px;font-weight:600;padding:5px 12px;border-radius:14px;background:var(--yellow);color:var(--on-yellow);width:fit-content;max-width:100%;line-height:1.3}
+.band.low{background:var(--track);color:var(--ink)}
+.band.warn{background:#f3c4bd;color:#5c120a}
+input[type=range]{width:100%;accent-color:var(--ink);height:30px;margin:0}
+input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px;border-top:1px solid var(--line)}
+.preset{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;text-align:left;line-height:1.25}
+.preset b{display:block;font-weight:700}
+.preset:hover,.preset:focus-visible{border-color:var(--ink);outline:none}
+.preset[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result{background:var(--yellow);color:var(--on-yellow);border-radius:22px;padding:clamp(20px,2.2vw,32px);display:grid;gap:18px;min-width:0}
+.result .label{font-weight:600;font-size:14px;color:var(--on-yellow-muted)}
+.result .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:6px 0}
+.result .sub{font-size:14px;color:var(--on-yellow-muted);max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:rgba(255,255,255,.5);border-radius:14px;padding:14px 14px 12px;min-width:0}
+.stat .v{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(20px,1.8vw,26px);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .l{font-size:12.5px;color:var(--on-yellow-muted);margin-top:5px;line-height:1.3;text-wrap:balance}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bars .t{font-weight:600;font-size:13px;color:var(--on-yellow-muted)}
+.bar{display:grid;grid-template-columns:minmax(120px,170px) 1fr minmax(64px,auto);gap:10px;align-items:center;font-size:13px}
+@media (max-width:520px){.bar{grid-template-columns:110px 1fr minmax(56px,auto)}}
+.bar .fill{height:14px;border-radius:7px;background:rgba(17,18,20,.25);position:relative;overflow:hidden}
+.bar .fill i{position:absolute;inset:0;width:0;background:var(--on-yellow);border-radius:7px;transition:width .25s ease}
+.bar .fill i.gain{background:#ffffff;left:auto}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (prefers-reduced-motion: reduce){.bar .fill i{transition:none}}
+.corp{display:grid;gap:8px}
+.corp .t{font-weight:600;font-size:13px;color:var(--on-yellow-muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid rgba(17,18,20,.18);font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--on-yellow-muted);font-weight:600}
+td:last-child,th:last-child{text-align:right;font-weight:700}
+.inaction{background:var(--panel);border-radius:22px;padding:clamp(18px,2vw,28px);display:grid;gap:8px}
+.inaction h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;margin:0}
+.inaction p{margin:0;color:var(--muted);max-width:100ch;font-size:15px;line-height:1.55}
+.inaction b{color:var(--ink)}
+.foot{font-size:13px;color:var(--muted);max-width:110ch;display:grid;gap:6px}
+.foot a{color:var(--ink)}
+@media (min-width:901px){.result{position:sticky;top:16px}}
+.wordmark{flex-wrap:wrap;row-gap:6px}.wordmark .client-logo{height:22px;width:auto;display:block;color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
+.chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.bars .key{font-size:12.5px;color:var(--on-yellow-muted);display:flex;gap:14px;flex-wrap:wrap}
+.bars .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--on-yellow)}
+.bars .key i.w{background:#fff}
+.inaction p+p{margin-top:10px}
+/* layout-guard:start: roast-deck-kit/layout_guard.py; re-run it instead of editing */
+.grid>*,.result>*,.stats>*,.bar>*,.funnel>*,.keys>*{min-width:0}
+.result{grid-template-columns:minmax(0,1fr);container:lgresult/inline-size}
+.stat .l,.funnel .l,.funnel .s,.key .l,.key .s{overflow-wrap:break-word}
+.tscroll{overflow-x:auto;max-width:100%}
+@container lgresult (max-width:400px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats>.stat:last-child:nth-child(odd){grid-column:1/-1}
+  .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funnel .step::after{display:none}
+}
+/* layout-guard:end */
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="wordmark"><svg class="roast-logo" fill="currentColor" aria-label="ROAST" role="img" viewBox="0 0 931.89 203.5" xmlns="http://www.w3.org/2000/svg" overflow="hidden"><path d="M30.4 4.59 0 4.59 0 0 93.33 0C128.29 0 166.29 7.45 166.29 50.73 166.29 85.7 123.42 94.87 101.23 97.45L101.23 98.02C136.19 100.89 154.74 108.05 159.3 145.89L163.56 180.86C165.69 197.77 174.2 198.92 179.37 198.92 184.84 198.92 188.79 197.2 191.84 196.05L193.66 199.78C187.58 201.79 179.98 203.51 168.73 203.51 131.64 203.51 129.51 184.88 125.25 151.92L123.12 134.72C120.99 116.66 115.52 100.32 81.17 100.32L61.41 100.32 61.41 198.92 92.42 198.92 92.42 203.51 0 203.51 0 198.92 30.4 198.92 30.4 4.59ZM61.41 95.73 76.61 95.73C112.48 95.73 133.46 83.98 133.46 50.73 133.46 27.8 125.25 4.58 82.08 4.58L61.41 4.58 61.41 95.73Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M293.24 0.32C342.65 0.32 385.63 45.32 385.63 101.91 385.63 158.5 342.65 203.5 293.24 203.5 243.83 203.5 200.85 158.5 200.85 101.91 200.85 45.32 243.83 0.32 293.24 0.32ZM293.24 199.09C345.28 199.09 352.3 138.08 352.3 101.91 352.3 65.74 345.28 4.74 293.24 4.74 241.2 4.74 234.18 65.75 234.18 101.91 234.18 138.07 241.2 199.09 293.24 199.09Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M501.23 135.93 438.66 135.93 424.96 175.38C422.91 180.89 420.57 187.51 420.57 192.19 420.57 196.05 424.08 199.08 433.43 199.08L448.63 199.08 448.63 203.49 388.4 203.49 388.4 199.08 397.76 199.08C406.82 199.08 410.62 198.25 416.18 182.82L480.77 0.32 483.99 0.32 556.81 199.09 581.08 199.09 581.08 203.5 495.42 203.5 495.42 199.09 524.07 199.09 501.24 135.93ZM469.66 48 469.08 48 440.43 131.52 499.78 131.52 469.67 48Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M598 130.7 602.68 130.7C602.68 177.01 631.63 198.78 666.71 198.78 694.78 198.78 714.95 181.97 714.95 157.16 714.95 128.49 699.16 119.95 665.54 114.99 619.64 108.1 598 100.93 598 54.62 598 23.2 619.93 0.32 652.68 0.32 682.79 0.32 694.2 17.14 704.14 17.13 712.17 17.13 711.74 3.58 712.62-2.84217e-14L717.3-2.84217e-14 717.3 64.54 712.62 64.54C709.99 33.12 691.86 4.73 652.69 4.73 627.84 4.73 610.29 20.17 610.29 45.52 610.29 70.87 620.23 75.84 668.76 84.11 711.45 91.28 728.99 104.23 728.99 140.07 728.99 175.91 707.94 203.19 665.55 203.19 636.31 203.19 620.82 188.78 610 188.86 601.37 188.92 602.69 198.82 602.69 203.51L598.01 203.51 598.01 130.7Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M752.96 0 752.96 64.54 757.64 64.54C757.64 24.77 766.71 6.75 804.33 4.79L804.33 147.44 829.12 147.44 829.12 4.41 855.73 4.41 855.73 147.44 880.52 147.44 880.52 4.78C918.11 6.71 927.21 24.7 927.21 64.54L931.89 64.54 931.89 0 752.96 0Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/></svg><span>×</span><svg class="client-logo" role="img" aria-label="Sensible Care" style="height:34px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 107" fill="currentColor">
+<g clip-path="url(#clip0_4_1135)">
+<path d="M92.7 48.1L92.9 38.2H93.6C95.4 45.8 99.5 49.4 104.5 49.4C108.0 49.4 110.6 47.2 110.6 44.1C110.6 40.6 108.2 39.3 105.3 38.1L100.2 35.8C96.7 34.2 93.0 31.6 93.0 26.3C93.0 19.9 98.2 16.8 105.5 16.8C109.6 16.8 113.0 17.8 114.9 18.8L115.2 28.1H114.6C111.9 20.7 109.2 18.2 105.4 18.2C102.2 18.2 99.7 20.2 99.7 23.4C99.7 26.7 101.6 28.0 104.3 29.2L110.0 31.8C113.0 33.1 116.7 35.3 116.7 40.9C116.7 47.2 111.1 50.7 103.9 50.7C99.5 50.7 95.2 49.5 92.7 48.1Z" fill="currentColor"/>
+<path d="M148.7 31.9H127.5V32.6C127.5 40.8 131.3 46.1 138.1 46.1C143.4 46.1 146.3 43.7 148.0 40.7L148.5 41.0C147.2 46.6 142.6 50.7 135.0 50.7C125.1 50.7 119.6 44.2 119.6 33.9C119.6 23.6 125.9 16.8 135.5 16.8C143.8 16.8 148.7 22.1 148.7 30.0V31.9H148.7ZM127.6 30.3H140.1C141.6 30.3 142.1 29.2 142.1 27.3C142.1 22.5 140.1 18.2 135.5 18.2C130.9 18.2 128.1 23.1 127.6 30.3Z" fill="currentColor"/>
+<path d="M182.7 44.4C182.7 48.1 183.7 48.7 187.3 49.2V49.9H171.5V49.2C174.6 48.7 175.5 48.0 175.5 44.4V28.2C175.5 23.5 173.9 21.9 170.2 21.9C167.5 21.9 164.4 23.6 162.7 25.7V44.4C162.7 48.1 163.6 48.7 166.6 49.2V49.9H150.9V49.2C154.4 48.7 155.4 48.0 155.4 44.4V26.4C155.4 22.4 154.5 21.6 150.8 21.0V20.3L162.6 16.8V24.3C164.3 20.7 168.0 16.8 173.7 16.8C179.4 16.8 182.7 20.2 182.7 26.8V44.4H182.7Z" fill="currentColor"/>
+<path d="M188.7 48.1L188.8 38.2H189.5C191.3 45.8 195.4 49.4 200.4 49.4C204.0 49.4 206.5 47.2 206.5 44.1C206.5 40.6 204.1 39.3 201.2 38.1L196.1 35.8C192.6 34.2 188.9 31.6 188.9 26.3C188.9 19.9 194.2 16.8 201.4 16.8C205.6 16.8 208.9 17.8 210.8 18.8L211.2 28.1H210.6C207.8 20.7 205.2 18.2 201.4 18.2C198.1 18.2 195.7 20.2 195.7 23.4C195.7 26.7 197.5 28.0 200.2 29.2L205.9 31.8C208.9 33.1 212.6 35.3 212.6 40.9C212.6 47.2 207.1 50.7 199.9 50.7C195.5 50.7 191.1 49.5 188.7 48.1Z" fill="currentColor"/>
+<path d="M214.1 49.2C217.7 48.7 218.7 48.0 218.7 44.4V26.5C218.7 22.4 217.8 21.6 214.1 21.0V20.3L226.0 16.8V44.4C226.0 48.1 227.0 48.7 230.5 49.2V49.9H214.1V49.2ZM216.5 8.7C216.5 5.9 218.8 3.6 221.6 3.6C224.6 3.6 226.8 5.9 226.8 8.7C226.8 11.5 224.5 13.5 221.6 13.5C218.8 13.5 216.5 11.4 216.5 8.7Z" fill="currentColor"/>
+<path d="M264.9 32.1C264.9 43.4 258.4 50.7 247.5 50.7C242.4 50.7 237.5 49.1 234.3 47.6V9.8C234.3 5.7 233.4 5.0 229.7 4.3V3.7L241.6 0.1V24.6C243.2 20.4 247.0 16.8 252.7 16.8C260.6 16.8 264.9 23.0 264.9 32.1ZM256.9 33.9C256.9 26.3 255.0 21.4 249.3 21.4C246.1 21.4 243.2 23.3 241.6 25.9V43.3C241.6 47.4 244.2 48.9 247.9 48.9C254.0 48.9 256.9 42.4 256.9 33.9V33.9Z" fill="currentColor"/>
+<path d="M266.8 49.2C270.3 48.7 271.3 48.0 271.3 44.4V9.8C271.3 5.7 270.4 4.9 266.8 4.3V3.6L278.6 0.1V44.4C278.6 48.0 279.6 48.7 283.2 49.2V49.9H266.8V49.2V49.2Z" fill="currentColor"/>
+<path d="M314 31.9H292.8V32.6C292.8 40.8 296.6 46.1 303.4 46.1C308.7 46.1 311.5 43.7 313.2 40.7L313.8 41.0C312.4 46.6 307.9 50.7 300.2 50.7C290.4 50.7 284.8 44.2 284.8 33.9C284.8 23.6 291.2 16.8 300.8 16.8C309.1 16.8 314 22.1 314 30.0V31.9ZM292.9 30.3H305.4C306.8 30.3 307.4 29.2 307.4 27.3C307.4 22.5 305.4 18.2 300.8 18.2C296.1 18.2 293.4 23.1 292.9 30.3Z" fill="currentColor"/>
+<path d="M92.7 87.4C92.7 76.9 99.5 69.8 109.2 69.8C116.3 69.8 120.7 73.6 120.7 78.4C120.7 81.4 119.1 83.3 116.8 83.3C114.0 83.3 112.8 81.5 112.8 77.6C112.8 73.0 112.1 71.2 109.0 71.2C103.5 71.2 100.7 77.6 100.7 85.3C100.7 93.9 103.9 99.1 111.2 99.1C115.7 99.1 118.8 96.8 120.6 93.5L121.1 93.9C119.7 99.8 115.1 103.7 107.8 103.7C98.0 103.7 92.8 97.2 92.8 87.4H92.7Z" fill="currentColor"/>
+<path d="M151.2 94.0C151.2 98.1 152.2 98.9 156.0 99.5V100.2L144.3 103.2L144.2 94.5C142.9 98.8 138.7 103.7 132.7 103.7C127.9 103.7 124.5 101.2 124.5 96.2C124.5 90.6 128.4 88.3 132.7 86.9L142.3 83.7C143.6 83.3 143.9 83.0 143.9 82.1V77.4C143.9 73.3 142.3 71.2 139.6 71.2C136.5 71.2 134.1 73.5 134.1 78.7C134.1 82.2 131.8 83.5 129.1 83.5C126.4 83.5 125.1 82.2 125.1 80.2C125.1 75.6 134.7 69.8 141.7 69.8C148.1 69.8 151.2 72.8 151.2 79.2V94.0H151.2ZM143.9 84.5L136.5 87.0C133.5 88.0 131.9 90.0 131.9 93.8C131.9 97.4 133.6 99.2 136.6 99.2C140.5 99.2 142.9 95.6 143.9 93.2V84.5H143.9Z" fill="currentColor"/>
+<path d="M167.7 80.7C169.6 75.6 173.9 69.8 180.9 69.8V77.2C180.0 77.1 179.1 77.1 178.2 77.1C173.3 77.1 169.5 79.8 167.8 82.3V97.6C167.8 101.1 169.4 101.7 174.4 102.3V102.9H156.2V102.3C159.5 101.7 160.5 101.1 160.5 97.6V79.4C160.5 75.4 159.7 74.6 156.0 73.9V73.3L167.7 69.8L167.7 80.7H167.7Z" fill="currentColor"/>
+<path d="M211.2 84.9H190.1V85.6C190.1 93.8 193.8 99.1 200.6 99.1C205.9 99.1 208.8 96.8 210.5 93.7L211.0 94.0C209.7 99.6 205.2 103.7 197.5 103.7C187.6 103.7 182.1 97.2 182.1 86.9C182.1 76.6 188.5 69.8 198.1 69.8C206.4 69.8 211.2 75.2 211.2 83.0V84.9H211.2ZM190.1 83.3H202.6C204.1 83.3 204.7 82.2 204.7 80.3C204.7 75.5 202.6 71.3 198.0 71.3C193.4 71.3 190.6 76.1 190.1 83.3Z" fill="currentColor"/>
+<path d="M39.7 55.2C30.1 55.2 23.0 54.0 18.1 51.5C15.6 50.4 12.7 47.0 12.7 47.0C11.1 44.8 10.3 42.1 10.3 39.0C10.3 26.4 26.5 20.5 37.4 20.5C45.4 20.5 54.5 23.5 58.5 25.7C58.9 25.9 59.0 26.3 59.1 26.5C59.1 26.7 59.2 27.1 58.9 27.5L52.8 37.0H52.7C49.7 35.0 44.6 32.7 37.4 32.7C29.5 32.7 22.2 35.8 16.8 41.5C16.7 41.6 16.7 41.6 16.7 41.7C17.7 43.3 19.6 45.4 22.0 46.1C26.1 41.9 31.5 39.6 37.4 39.6C42.9 39.6 46.7 41.3 48.9 42.8C50.5 43.8 52.4 44.2 54.2 43.8C56.1 43.4 57.7 42.3 58.7 40.7L64.8 31.2C66.0 29.3 66.4 27.0 65.8 24.8C65.2 22.6 63.8 20.7 61.8 19.7C56.5 16.7 46.1 13.6 37.4 13.6C13.9 13.5 3.4 28.4 3.4 39.0C3.4 45.1 5.4 49.7 8.7 53.1C8.7 53.1 8.8 53.1 8.8 53.2C9.5 53.8 12.9 56.7 16.1 58.1V58.1C16.5 58.3 16.9 58.5 17.3 58.6C17.4 58.6 17.5 58.7 17.6 58.7C24.2 61.4 32.3 62.2 39.7 62.2C64.9 62.2 67.8 71.4 67.8 78.4C67.8 88.6 57.7 99.0 38.5 99.0C14.6 99.0 6.8 84.1 6.5 83.5C5.7 81.8 3.6 81.1 1.9 82.0C0.2 82.8 -0.4 84.9 0.3 86.6C0.7 87.4 10.2 105.9 38.5 105.9C62.3 105.9 74.8 92.1 74.8 78.4C74.8 63.0 63.0 55.2 39.7 55.2L39.7 55.2ZM56.6 77.2C55.3 75.8 53.1 75.7 51.7 76.9C51.0 77.5 50.3 78.1 49.5 78.6C45.7 81.3 41.3 82.6 36.6 82.4C26.9 82.1 18.7 75.1 16.5 65.9C13.1 65.4 10.7 63.9 9.0 62.4V62.5C9.8 77.1 21.8 88.8 36.4 89.3C42.5 89.5 48.4 87.8 53.5 84.3C54.4 83.6 55.4 82.9 56.3 82.1C57.7 80.8 57.8 78.6 56.6 77.2V77.2Z" fill="currentColor"/>
+</g>
+<defs><clipPath id="clip0_4_1135"><rect width="314" height="105.7" fill="currentColor" transform="translate(0 0.1)"/></clipPath></defs>
+</svg><span>· 2027 plan</span></div>
+    <div class="deadline"><b id="days">—</b> <span id="dayslabel">days to January 1, when the first 90 days begin</span></div>
+  </div>
+
+  <div>
+    <h1>What the 2027 plan is worth in new patients, and what each one costs</h1>
+    <p class="lede">The goal is more covered patients, at a cost per new patient you can defend. This models the plan in the proposal: $450K of paid media judged on $300 per completed first visit, plus the search and AI work that brings patients no media pays for. Pick a media level, then replace our placeholder rates with Sensible Care’s own.</p>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-label="Assumptions">
+      <div class="sect" style="border-top:0;padding-top:0">Paid media: search, Demand Gen, paid social, programmatic</div>
+      <div class="ctl">
+        <div class="row"><label for="media">Paid media a month, on average</label><output id="mediaOut" for="media"></output></div>
+        <input type="range" id="media" min="20000" max="150000" step="2500" value="37500">
+        <div class="band" id="mediaBand"></div>
+        <div class="why">The plan averages $37,500 a month: $85K in the first quarter, $125K in the second and third, $115K in the fourth. Media is always at cost.</div>
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="cpb">Media cost per booked first visit</label><output id="cpbOut" for="cpb"></output></div>
+        <input type="range" id="cpb" min="120" max="480" step="10" value="240">
+        <div class="band" id="cpbBand"></div>
+        <div class="why">The plan’s estimate across all four channels. We’d replace it with what your past campaigns cost in the December account review.</div>
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="show">Booked first visits that are completed</label><output id="showOut" for="show"></output></div>
+        <input type="range" id="show" min="50" max="95" step="1" value="80">
+        <div class="why">The plan’s $300 per completed first visit and $240 per booking imply 80%. Replace it with the show rate from your scheduler.</div>
+      </div>
+      <div class="sect">Search and AI answers: the TRICARE, insurance, psychiatry and state pages</div>
+      <div class="ctl">
+        <div class="row"><label for="share">Share of the searches these pages win by month 12</label><output id="shareOut" for="share"></output></div>
+        <input type="range" id="share" min="0" max="15" step="0.5" value="5.0">
+        <div class="band" id="shareBand"></div>
+        <div class="why">Placeholder. The twelve searches the first pages target run about 24,850 times a month in the US. The pages go live in days 60–90, and visits build from there to month 12.</div>
+      </div>
+      <div class="ctl">
+        <div class="row"><label for="obook">Search or AI visit to booked first visit</label><output id="obookOut" for="obook"></output></div>
+        <input type="range" id="obook" min="0.5" max="8" step="0.25" value="3.0">
+        <div class="why">Placeholder until booked-visit tracking is live in January.</div>
+      </div>
+      <div class="sect">Every new patient</div>
+      <div class="ctl">
+        <div class="row"><label for="value">First-year value of a new patient</label><output id="valueOut" for="value"></output></div>
+        <input type="range" id="value" min="400" max="4000" step="50" value="1200">
+        <div class="why">Placeholder until Sensible Care shares its own: for example, 10 visits in the first year at $120 a visit. Use a higher figure for TMS and Spravato.</div>
+      </div>
+      <div class="sect">Fees</div>
+      <div class="ctl">
+        <label class="chk" for="onboard"><input type="checkbox" id="onboard" checked><span>Add the December onboarding project on top ($18K)</span></label>
+        <div class="why">Checked: $18K one-off plus $12.5K a month, $168K for the year. Unchecked: onboarding fitted inside the $150K.</div>
+      </div>
+      <div class="presets" role="group" aria-label="Media levels">
+        <button class="preset" type="button" data-m="37500" data-fee="168000" aria-pressed="true"><b>The 2027 plan: $37.5K a month</b>$450K of media, search-led in Virginia, Florida and Texas first · fee $12.5K a month</button><button class="preset" type="button" data-m="50000" data-fee="168000"><b>$50K a month</b>the most media the monthly fee covers with no change · fee $12.5K a month</button><button class="preset" type="button" data-m="75000" data-fee="192000"><b>$75K a month</b>e.g. more states as clinician capacity allows · fee $14.5K a month</button><button class="preset" type="button" data-m="100000" data-fee="216000"><b>$100K a month</b>fee $16.5K a month</button><button class="preset" type="button" data-m="150000" data-fee="264000"><b>$150K a month</b>expansion · fee $20.5K a month</button>
+      </div>
+    </section>
+
+    <section class="result" aria-live="polite" aria-label="Outcome">
+      <div>
+        <div class="label">New patients in 2027 from paid media, search and AI answers</div>
+        <div class="big" id="pat">1,649</div>
+        <div class="sub" id="patSub"></div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="stat"><div class="v" id="cpnPaid">$0</div><div class="l">media cost per new patient, paid</div></div>
+        <div class="stat"><div class="v" id="cpnBl">$0</div><div class="l">blended, with organic patients</div></div>
+        <div class="stat"><div class="v" id="rev">$0</div><div class="l">first-year patient revenue</div></div>
+        <div class="stat"><div class="v" id="roi">$0</div><div class="l">revenue per $1 of plan</div></div>
+      </div>
+      <div class="bars">
+        <div class="t">New patients by quarter</div>
+        <div class="bar"><span>Jan–Mar</span><div class="fill"><i id="p0"></i><i class="gain" id="g0"></i></div><span class="n" id="n0">0</span></div>
+        <div class="bar"><span>Apr–Jun</span><div class="fill"><i id="p1"></i><i class="gain" id="g1"></i></div><span class="n" id="n1">0</span></div>
+        <div class="bar"><span>Jul–Sep</span><div class="fill"><i id="p2"></i><i class="gain" id="g2"></i></div><span class="n" id="n2">0</span></div>
+        <div class="bar"><span>Oct–Dec</span><div class="fill"><i id="p3"></i><i class="gain" id="g3"></i></div><span class="n" id="n3">0</span></div>
+        <div class="key"><span><i></i>Paid media</span><span><i class="w"></i>Search and AI answers</span></div>
+      </div>
+      <div class="corp">
+        <div class="t">What the plan costs in 2027</div>
+        <div class="stats">
+          <div class="stat"><div class="v" id="mediaYr">$0</div><div class="l">media, at cost</div></div>
+          <div class="stat"><div class="v" id="fees">$0</div><div class="l" id="feesL">ROAST fees</div></div>
+          <div class="stat"><div class="v" id="allin">$0</div><div class="l">per new patient, media and fees</div></div>
+        </div>
+      </div>
+      <div class="tscroll">
+      <table aria-label="Cost per booking sensitivity">
+        <thead><tr><th>If a booking costs</th><th>New patients</th><th>Paid cost per patient</th><th>Revenue per $1</th></tr></thead>
+        <tbody id="sens"></tbody>
+      </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="inaction">
+    <h2>What's at stake</h2>
+    <p>About <b>96% of the search visits</b> sensiblecare.com gets come from people who already typed its name: roughly 4,945 a month, against <b>185 from people looking for help</b> without a provider in mind (Semrush estimate, US, Nov 2026). The twelve TRICARE, insurance, online psychiatry and state searches the first pages target run about <b>24,850 times a month</b>, and Sensible Care’s best position for a service search today is #31. BetterHelp ranks for the TRICARE searches with a single article and can’t treat those patients.</p>
+    <p>At these rates, search and AI answers bring about <b id="m12org">0</b> new patients a month by month 12 with no media behind them, and the plan as a whole is worth about <b id="perMonth">$0</b> a month in first-year patient revenue by then.</p>
+    <p>The $300 target is what unlocks scale. Above $50K of media a month the fee adds 8 cents per extra $1, so if cost per booking holds, the cost per new patient with media and fees counted falls from <b id="ai0">$0</b> at the 2027 plan to <b id="ai1">$0</b> at $150K a month. Whether it holds is what the holdout tests are for.</p>
+  </div>
+
+  <div class="foot">
+    <div>Sources: media by quarter, the $300 target, $240 per booking, fees and the 8% rule are from the ROAST × Sensible Care proposal, December 2026. Search visits: Semrush estimate, US, Nov 2026. Searches a month (US): "does tricare cover therapy" 480; "tricare marriage counseling" 320; "therapists that take tricare" 260; "how to find a therapist that takes insurance" 2,900; "in network therapist" 590; "therapist accepts insurance" 590; "online psychiatrist" 12,100; "telehealth psychiatrist" 3,600; "virtual psychiatrist" 2,400; "therapy texas" 1,300; "telehealth mental health ca" 170; "therapist texas" 140.</div>
+    <div>Formula: paid patients = media ÷ cost per booked first visit × share completed, spread by quarter as in the media plan. Search and AI patients = 24,850 searches × share won × visit-to-booking × share completed, with visits building evenly from month 4 to the full rate in month 12 (five months’ worth in 2027). Revenue = new patients × first-year value. ROAST fees = $12,500 a month, plus 8% of any media above $50,000 in a month (worked out here on the monthly average), plus the $18,000 onboarding project when checked. Revenue per $1 of plan = revenue ÷ (media + fees). Cost per booking is held at the slider when media changes; in practice it moves with spend, state and clinician capacity, and Spravato and TMS are capped to clinic slots.</div>
+    <div>The plan’s rules for moving budget: at or under $240 per booking for four weeks, add up to 20% the next month; between $240 and $300, hold and fix keywords, creative and landing pages; over $300 per completed first visit for six weeks, cut 25% and move it to the best channel or state; a new channel scales only once a holdout shows lift (8–12 weeks).</div>
+    <div>Bookings and completed first visits are counted in aggregate from Sensible Care’s scheduler. No patient data reaches the ad platforms or this page. Revenue is what Sensible Care bills in a patient’s first year, before clinician pay; every rate marked placeholder is ours until Sensible Care shares its own.</div>
+    <div>Part of the ROAST × Sensible Care proposal, December 2026.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const C={"SEARCHES": 24850, "BRAND": 4945, "NONBRAND": 185, "QS": [0.18888888888888888, 0.2777777777777778, 0.2777777777777778, 0.25555555555555554], "QR": [0, 0.6666666666666666, 1.6666666666666665, 2.6666666666666665], "RAMP": 5.0, "BASE": 12500, "THR": 50000, "RATE": 0.08, "ONB": 18000, "TARGET": 300, "PLAN": 37500};
+  const ids=["media","cpb","show","share","obook","value"];
+  const els=ids.map($), onb=$('onboard');
+  const fmtI=n=>Math.round(n).toLocaleString('en-US');
+  const fmtD=n=>'$'+Math.round(n).toLocaleString('en-US');
+  const fmtK=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e4?'$'+(Math.round(n/100)/10).toLocaleString('en-US')+'K':fmtD(n);
+  const fmtD2=n=>'$'+n.toFixed(2);
+  const presets=[...document.querySelectorAll('.preset')];
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), due=new Date(2027,0,1);
+  const left=Math.ceil((due-today)/86400000);
+  if(left>0){$('days').textContent=left;}else{$('days').textContent=Math.floor((today-due)/86400000)+1;$('dayslabel').textContent='days into the 2027 plan';}
+  const feeMo=m=>C.BASE+C.RATE*Math.max(0,m-C.THR);
+  function model(v){
+    const s=v.show/100, mediaYr=v.media*12, paid=mediaYr/v.cpb*s;
+    const oV=C.SEARCHES*v.share/100, oM=oV*v.obook/100*s, org=oM*C.RAMP;
+    const pat=paid+org, fees=feeMo(v.media)*12+(v.onboard?C.ONB:0), cost=mediaYr+fees, rev=pat*v.value;
+    return {mediaYr,paid,oV,oM,org,pat,fees,cost,rev,feeMo:feeMo(v.media),
+      cpnPaid:v.cpb/s,cpnBl:pat?mediaYr/pat:0,allin:pat?cost/pat:0,per:cost?rev/cost:0,
+      qP:C.QS.map(q=>mediaYr*q/v.cpb*s),qO:C.QR.map(r=>oM*r),m12:(v.media/v.cpb*s+oM)*v.value};
+  }
+  function vals(){const v={};ids.forEach((k,i)=>v[k]=+els[i].value);v.onboard=onb.checked;return v;}
+  function render(){
+    const v=vals(), o=model(v);
+    $('mediaOut').innerHTML=fmtD(v.media)+'<small>'+fmtK(o.mediaYr)+' a year</small>';
+    $('cpbOut').value=fmtD(v.cpb); $('showOut').value=v.show+'%'; $('shareOut').value=v.share.toFixed(1)+'%';
+    $('obookOut').value=v.obook.toFixed(2)+'%'; $('valueOut').value=fmtD(v.value);
+    const mb=$('mediaBand');
+    mb.className='band'+(v.media>C.THR?' low':'');
+    mb.textContent=v.media===C.PLAN?'The 2027 plan. ROAST’s fee is '+fmtD(o.feeMo)+' a month':
+      v.media<=C.THR?'ROAST’s fee stays '+fmtD(o.feeMo)+' a month up to $50,000 of media':
+      'Fee: $12,500 + 8% of the '+fmtD(v.media-C.THR)+' above $50,000 = '+fmtD(o.feeMo)+' a month, signed off before spend scales';
+    const cb=$('cpbBand'), gap=Math.round(o.cpnPaid)-C.TARGET;
+    cb.className='band'+(gap>0?' warn':'');
+    cb.textContent='= '+fmtD(o.cpnPaid)+' per completed first visit: '+(gap===0?'on the plan’s $300 target':gap<0?fmtD(-gap)+' under the $300 target':fmtD(gap)+' over the $300 target');
+    const sb=$('shareBand');
+    sb.className='band'+(v.share?'':' low');
+    sb.textContent=v.share?'~'+fmtI(Math.round(o.oV/10)*10)+' new visits a month by month 12; ~'+fmtI(C.NONBRAND)+' today come from people looking for help':'No search or AI effect counted';
+    $('pat').textContent=fmtI(o.pat);
+    $('patSub').textContent=fmtI(o.paid)+' from '+fmtK(o.mediaYr)+' of paid media at '+fmtD(o.cpnPaid)+' each + '+fmtI(Math.round(o.pat)-Math.round(o.paid))+' from search and AI answers, counted as completed first visits.';
+    $('cpnPaid').textContent=fmtD(o.cpnPaid); $('cpnBl').textContent=fmtD(o.cpnBl);
+    $('rev').textContent=fmtK(o.rev); $('roi').textContent=fmtD2(o.per);
+    const tot=o.qP.map((p,i)=>p+o.qO[i]), mx=Math.max.apply(null,tot.concat([1]))*1.04;
+    tot.forEach((t,i)=>{const pw=o.qP[i]/mx*100, gw=o.qO[i]/mx*100;
+      $('p'+i).style.width=pw+'%'; const g=$('g'+i); g.style.left=pw+'%'; g.style.width=gw+'%'; $('n'+i).textContent=fmtI(t);});
+    $('mediaYr').textContent=fmtD(o.mediaYr); $('fees').textContent=fmtD(o.fees);
+    $('feesL').textContent=v.onboard?'ROAST fees, with onboarding':'ROAST fees, onboarding inside';
+    $('allin').textContent=fmtD(o.allin);
+    $('sens').innerHTML=[Math.max(120,v.cpb-60),v.cpb,Math.min(480,v.cpb+60)].filter((x,i,a)=>a.indexOf(x)===i).map(x=>{const m=model(Object.assign({},v,{cpb:x}));
+      return '<tr><td>'+fmtD(x)+'</td><td>'+fmtI(m.pat)+'</td><td>'+fmtD(m.cpnPaid)+'</td><td>'+fmtD2(m.per)+'</td></tr>';}).join('');
+    $('m12org').textContent=fmtI(o.oM); $('perMonth').textContent=fmtD(o.m12);
+    $('ai0').textContent=fmtD(model(Object.assign({},v,{media:C.PLAN})).allin);
+    $('ai1').textContent=fmtD(model(Object.assign({},v,{media:150000})).allin);
+    presets.forEach(pr=>pr.setAttribute('aria-pressed',String(+pr.dataset.m===v.media)));
+    try{localStorage.setItem('sensiblecare-calc',JSON.stringify(els.map(e=>e.value).concat([onb.checked?1:0])));}catch(e){}
+  }
+  els.forEach(el=>el.addEventListener('input',render));
+  onb.addEventListener('change',render);
+  presets.forEach(pr=>pr.addEventListener('click',()=>{els[0].value=pr.dataset.m;render();}));
+  try{if(location.hash==='#saved'){const s=JSON.parse(localStorage.getItem('sensiblecare-calc'));if(Array.isArray(s)&&s.length===els.length+1){els.forEach((el,k)=>el.value=s[k]);onb.checked=!!s[els.length];}}}catch(e){}
+  render();
+})();
+</script>
+<!-- layout-guard:start: roast-deck-kit/layout_guard.py -->
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.result .big,.stat .v,.funnel .v,.key .v'));
+  if(!els.length) return;
+  function fit(el){
+    el.style.fontSize='';
+    var w=el.clientWidth; if(!w) return;
+    var min=el.classList.contains('big')?28:13;
+    for(var i=0;i<4&&el.scrollWidth>w+0.5;i++){
+      var fs=parseFloat(getComputedStyle(el).fontSize);
+      var next=Math.max(min,fs*w/el.scrollWidth-0.5);
+      if(next>=fs) break;
+      el.style.fontSize=next.toFixed(1)+'px';
+    }
+  }
+  function all(){els.forEach(fit);}
+  var mo=new MutationObserver(all);
+  els.forEach(function(el){mo.observe(el,{childList:true,characterData:true,subtree:true});});
+  var raf=0; function soon(){if(!raf) raf=requestAnimationFrame(function(){raf=0;all();});}
+  window.addEventListener('resize',soon);
+  if(window.ResizeObserver){
+    var last=new WeakMap();
+    var ro=new ResizeObserver(function(entries){
+      var changed=false;
+      entries.forEach(function(e){var w=Math.round(e.contentRect.width);if(last.get(e.target)!==w){last.set(e.target,w);changed=true;}});
+      if(changed) soon();
+    });
+    [].slice.call(document.querySelectorAll('.result,.stat,.funnel .step,.key')).forEach(function(b){ro.observe(b);});
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
+  all();
+})();
+</script>
+<!-- layout-guard:end -->
+</body>
+</html>
