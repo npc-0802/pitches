@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boston Sax Shop Reed-Sales Calculator</title>
+<!-- share:start -->
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="description" content="What reaching players who search for reeds, not for Boston Sax Shop, is worth in new sales: ads and reed pages, with placeholder rates to replace.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROAST">
+<meta property="og:title" content="Boston Sax Shop Reed-Sales Calculator">
+<meta property="og:description" content="What reaching players who search for reeds, not for Boston Sax Shop, is worth in new sales: ads and reed pages, with placeholder rates to replace.">
+<meta property="og:url" content="https://npc-0802.github.io/pitches/bostonsaxshop-reed-sales-calculator/">
+<meta property="og:image" content="https://npc-0802.github.io/pitches/bostonsaxshop-reed-sales-calculator/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ROAST × Boston Sax Shop: Reed-Sales Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boston Sax Shop Reed-Sales Calculator">
+<meta name="twitter:description" content="What reaching players who search for reeds, not for Boston Sax Shop, is worth in new sales: ads and reed pages, with placeholder rates to replace.">
+<meta name="twitter:image" content="https://npc-0802.github.io/pitches/bostonsaxshop-reed-sales-calculator/og.png">
+<!-- share:end -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --ink:#111214; --muted:#5b5e66; --line:#e6e4dc; --panel:#f6f5f0;
+  --yellow:#FFD100; --yellow-deep:#e6bc00; --on-yellow:#111214; --on-yellow-muted:#4a4630;
+  --track:#e3e1d8; --ok:#1f7a3a;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#111214; --ink:#f4f3ee; --muted:#a6a79f; --line:#2a2b2f; --panel:#1b1c20; --track:#33343a; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#111214; --ink:#f4f3ee; --muted:#a6a79f; --line:#2a2b2f; --panel:#1b1c20; --track:#33343a; color-scheme:dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:1440px;margin:0 auto;padding-block:22px 44px;padding-inline:clamp(16px,3vw,40px);display:grid;gap:22px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:6px;flex-wrap:wrap}
+.wordmark{display:flex;align-items:center;gap:12px}.wordmark .roast-logo{height:22px;width:auto;display:block;color:var(--ink)}
+.wordmark span{font-family:"Public Sans",sans-serif;font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0}
+.deadline{font-size:13px;color:var(--muted);text-align:right}
+.deadline b{color:var(--ink);font-variant-numeric:tabular-nums}
+h1{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,46px);line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance;max-width:26ch}
+.lede{color:var(--muted);max-width:78ch;margin:8px 0 0;font-size:clamp(14px,1.1vw,16px)}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border-radius:22px;padding:clamp(18px,2vw,28px) clamp(18px,2vw,28px) 10px;min-width:0;overflow:hidden}
+.ctl{display:grid;gap:8px;padding-block:14px;border-top:1px solid var(--line)}
+.ctl:first-child{border-top:0;padding-top:2px}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ctl label{font-weight:600}
+.ctl output{font-family:"Archivo",sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.ctl output small{font-family:"Public Sans",sans-serif;font-weight:500;font-size:13px;color:var(--muted);margin-left:8px}
+.ctl .why{font-size:13px;color:var(--muted);max-width:72ch}
+.sect{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-top:16px;border-top:1px solid var(--line)}
+.band{font-size:13px;font-weight:600;padding:5px 12px;border-radius:14px;background:var(--yellow);color:var(--on-yellow);width:fit-content;max-width:100%;line-height:1.3}
+.band.low{background:var(--track);color:var(--ink)}
+.band.warn{background:#f3c4bd;color:#5c120a}
+input[type=range]{width:100%;accent-color:var(--ink);height:30px;margin:0}
+input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px;border-top:1px solid var(--line)}
+.preset{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;text-align:left;line-height:1.25}
+.preset b{display:block;font-weight:700}
+.preset:hover,.preset:focus-visible{border-color:var(--ink);outline:none}
+.preset[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result{background:var(--yellow);color:var(--on-yellow);border-radius:22px;padding:clamp(20px,2.2vw,32px);display:grid;gap:18px;min-width:0}
+.result .label{font-weight:600;font-size:14px;color:var(--on-yellow-muted)}
+.result .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:6px 0}
+.result .sub{font-size:14px;color:var(--on-yellow-muted);max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:rgba(255,255,255,.5);border-radius:14px;padding:14px 14px 12px;min-width:0}
+.stat .v{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(20px,1.8vw,26px);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .l{font-size:12.5px;color:var(--on-yellow-muted);margin-top:5px;line-height:1.3;text-wrap:balance}
+.bars{display:grid;gap:8px;margin-top:4px}
+.bars .t{font-weight:600;font-size:13px;color:var(--on-yellow-muted)}
+.bar{display:grid;grid-template-columns:minmax(120px,170px) 1fr minmax(64px,auto);gap:10px;align-items:center;font-size:13px}
+@media (max-width:520px){.bar{grid-template-columns:110px 1fr minmax(56px,auto)}}
+.bar .fill{height:14px;border-radius:7px;background:rgba(17,18,20,.25);position:relative;overflow:hidden}
+.bar .fill i{position:absolute;inset:0;width:0;background:var(--on-yellow);border-radius:7px;transition:width .25s ease}
+.bar .fill i.gain{background:#ffffff;left:auto}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (prefers-reduced-motion: reduce){.bar .fill i{transition:none}}
+.corp{display:grid;gap:8px}
+.corp .t{font-weight:600;font-size:13px;color:var(--on-yellow-muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid rgba(17,18,20,.18);font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--on-yellow-muted);font-weight:600}
+td:last-child,th:last-child{text-align:right;font-weight:700}
+.inaction{background:var(--panel);border-radius:22px;padding:clamp(18px,2vw,28px);display:grid;gap:8px}
+.inaction h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;margin:0}
+.inaction p{margin:0;color:var(--muted);max-width:100ch;font-size:15px;line-height:1.55}
+.inaction b{color:var(--ink)}
+.foot{font-size:13px;color:var(--muted);max-width:110ch;display:grid;gap:6px}
+.foot a{color:var(--ink)}
+@media (min-width:901px){.result{position:sticky;top:16px}}
+@media (prefers-color-scheme: dark){.wordmark .client-logo{filter:invert(1)}}
+/* layout-guard:start: roast-deck-kit/layout_guard.py; re-run it instead of editing */
+.grid>*,.result>*,.stats>*,.bar>*,.funnel>*,.keys>*{min-width:0}
+.result{grid-template-columns:minmax(0,1fr);container:lgresult/inline-size}
+.stat .l,.funnel .l,.funnel .s,.key .l,.key .s{overflow-wrap:break-word}
+.tscroll{overflow-x:auto;max-width:100%}
+@container lgresult (max-width:400px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats>.stat:last-child:nth-child(odd){grid-column:1/-1}
+  .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funnel .step::after{display:none}
+}
+/* layout-guard:end */
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="wordmark"><svg class="roast-logo" fill="currentColor" aria-label="ROAST" role="img" viewBox="0 0 931.89 203.5" xmlns="http://www.w3.org/2000/svg" overflow="hidden" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozZDQ3MGE0ZS0yMmVkLTQyMmItYTUyMS03MDBhY2VmMjQ1YzkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaA2CgfxpiyX5e10r0s1hRZEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplM2ZmMmVlNi01ZGQ1LTQ1MjItOWQ5Yy0zZGJjNGU4YmI5NWJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNokbiFip/0bVcWbCsmWV7bOwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggdHVjQhQbTIDc8numuX28WgpAZrXhsoTiscHOU7tUJ9ikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJTTpaWSGw/skOxEaOFCsm0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCBFqzodb2N2pJR9ua6fnBJPH/pxrehRy7zC3r72E1+nfmRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBjZZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNkNDcwYTRlLTIyZWQtNDIyYi1hNTIxLTcwMGFjZWYyNDVjOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjgyNWJkYzkyLWFhMzAtNGMyYy1iZWFhLWQ2YzVjOWU5YTlmMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB0dWNCFBtMgNzye6a5fbxaCkBmteGyhOKxwc5Tu1Qn2KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggZb4jeey+/rFWzYf06bWr+PDqqliKesNjNSIAZleW87WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggJXgyBv4iaW2DX7SIIoYZDAgDYOBXpYCAOdcJs3U09wJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKQHFmaWWw8/Pc9rbvILoQMoF65ZjbiA82R+olrBgcQbYPjdqnnCCZ2/cDk4w5k3mqsSm4BnOOf3/ZWf0b44t4k=</c2pa:manifest></metadata><path d="M30.4 4.59 0 4.59 0 0 93.33 0C128.29 0 166.29 7.45 166.29 50.73 166.29 85.7 123.42 94.87 101.23 97.45L101.23 98.02C136.19 100.89 154.74 108.05 159.3 145.89L163.56 180.86C165.69 197.77 174.2 198.92 179.37 198.92 184.84 198.92 188.79 197.2 191.84 196.05L193.66 199.78C187.58 201.79 179.98 203.51 168.73 203.51 131.64 203.51 129.51 184.88 125.25 151.92L123.12 134.72C120.99 116.66 115.52 100.32 81.17 100.32L61.41 100.32 61.41 198.92 92.42 198.92 92.42 203.51 0 203.51 0 198.92 30.4 198.92 30.4 4.59ZM61.41 95.73 76.61 95.73C112.48 95.73 133.46 83.98 133.46 50.73 133.46 27.8 125.25 4.58 82.08 4.58L61.41 4.58 61.41 95.73Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M293.24 0.32C342.65 0.32 385.63 45.32 385.63 101.91 385.63 158.5 342.65 203.5 293.24 203.5 243.83 203.5 200.85 158.5 200.85 101.91 200.85 45.32 243.83 0.32 293.24 0.32ZM293.24 199.09C345.28 199.09 352.3 138.08 352.3 101.91 352.3 65.74 345.28 4.74 293.24 4.74 241.2 4.74 234.18 65.75 234.18 101.91 234.18 138.07 241.2 199.09 293.24 199.09Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M501.23 135.93 438.66 135.93 424.96 175.38C422.91 180.89 420.57 187.51 420.57 192.19 420.57 196.05 424.08 199.08 433.43 199.08L448.63 199.08 448.63 203.49 388.4 203.49 388.4 199.08 397.76 199.08C406.82 199.08 410.62 198.25 416.18 182.82L480.77 0.32 483.99 0.32 556.81 199.09 581.08 199.09 581.08 203.5 495.42 203.5 495.42 199.09 524.07 199.09 501.24 135.93ZM469.66 48 469.08 48 440.43 131.52 499.78 131.52 469.67 48Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M598 130.7 602.68 130.7C602.68 177.01 631.63 198.78 666.71 198.78 694.78 198.78 714.95 181.97 714.95 157.16 714.95 128.49 699.16 119.95 665.54 114.99 619.64 108.1 598 100.93 598 54.62 598 23.2 619.93 0.32 652.68 0.32 682.79 0.32 694.2 17.14 704.14 17.13 712.17 17.13 711.74 3.58 712.62-2.84217e-14L717.3-2.84217e-14 717.3 64.54 712.62 64.54C709.99 33.12 691.86 4.73 652.69 4.73 627.84 4.73 610.29 20.17 610.29 45.52 610.29 70.87 620.23 75.84 668.76 84.11 711.45 91.28 728.99 104.23 728.99 140.07 728.99 175.91 707.94 203.19 665.55 203.19 636.31 203.19 620.82 188.78 610 188.86 601.37 188.92 602.69 198.82 602.69 203.51L598.01 203.51 598.01 130.7Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/><path d="M752.96 0 752.96 64.54 757.64 64.54C757.64 24.77 766.71 6.75 804.33 4.79L804.33 147.44 829.12 147.44 829.12 4.41 855.73 4.41 855.73 147.44 880.52 147.44 880.52 4.78C918.11 6.71 927.21 24.7 927.21 64.54L931.89 64.54 931.89 0 752.96 0Z" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"  fill-opacity="1"/></svg><span>×</span><img class="client-logo" src="data:image/png;base64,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" alt="Boston Sax Shop" height="30" style="height:30px"><span>· Q4 2026</span></div>
+    <div class="deadline"><b id="days">—</b> <span id="dayslabel">days to December 21, the shop’s last holiday shipping day</span></div>
+  </div>
+
+  <div>
+    <h1>What reaching the players who search for reeds, not for Boston Sax Shop, is worth in new sales</h1>
+    <p class="lede">Americans search for saxophone reeds about 18,600 times a month, and for reeds, mouthpieces, cases and saxophones about 72,000 times in all (Ahrefs). Those searches bring bostonsaxshop.com about 210.0 reed clicks a month, and about nine in ten of the ad clicks we can see come from people who typed the shop’s own name (Similarweb, Aug–Oct 2026). A click on “saxophone reeds” costs about $0.25. Pick how much of the plan to model (we recommend both phases; past them, each $1 returns much less), then replace our placeholder rates with your own.</p>
+  </div>
+
+  <div class="grid">
+    <section class="panel" aria-label="Assumptions">
+      <div class="sect" style="border-top:0;padding-top:0">New shoppers who search for reeds and gear, not for the shop</div>
+      <div class="ctl"><div class="row"><label for="g">New visits a month from Google and AI answers</label><output id="gOut" for="g">1,000</output></div><input type="range" id="g" min="0" max="4000" step="50" value="1000"><div class="why">From the reed and collection pages once Google can rank them. The shop held page one for “saxophone reed”, “sax reeds” and “alto sax reeds” a year ago; 34 of 67 reed rankings have gone since (Ahrefs, Dec 2026).</div></div>
+      <div class="ctl"><div class="row"><label for="budget">Google Ads budget a month on reed and gear searches</label><output id="budgetOut" for="budget">$2,000</output></div><input type="range" id="budget" min="0" max="6000" step="100" value="2000"><div class="band" id="budgetBand"></div><div class="why">Shopping and search ads on searches without the shop’s name. Placeholder until Boston Sax Shop shares its real spend and how much of it goes to its own name.</div></div>
+      <div class="ctl"><div class="row"><label for="cpc">Cost per click</label><output id="cpcOut" for="cpc">$0.40</output></div><input type="range" id="cpc" min="0.15" max="1.5" step="0.05" value="0.4"><div class="why">Planning figure with room for Shopping. Ahrefs shows “saxophone reeds” at $0.25, “alto sax reeds” $0.20 and “vandoren reeds” $0.25.</div></div>
+      <div class="ctl"><div class="row"><label for="cvr">Visits that become new customers</label><output id="cvrOut" for="cvr">2.0%</output></div><input type="range" id="cvr" min="0.5" max="5" step="0.1" value="2.0"><div class="why">Share of new visits that place a first order. Placeholder until the shop shares its own. Ad clicks are counted at 0.75x this rate.</div></div>
+      <div class="ctl"><div class="row"><label for="order">Average order</label><output id="orderOut" for="order">$45</output></div><input type="range" id="order" min="20" max="150" step="1" value="45"><div class="why">Placeholder: reed boxes list at $17.99 to $47.99 and shipping is free from $35. Necks, mouthpieces and cases bought on the same visits aren’t counted.</div></div>
+      <div class="ctl"><div class="row"><label for="reorders">Orders in a new customer’s first year</label><output id="reordersOut" for="reorders">2.5</output></div><input type="range" id="reorders" min="1" max="6" step="0.5" value="2.5"><div class="why">Placeholder: reeds are bought by the box, a few times a year. Set it to 1 to count first orders only.</div></div>
+      <div class="presets" role="group" aria-label="Scenarios tied to the plan">
+        <button class="preset" type="button" data-p="1000,0,0.4,2.0,45,2.5"><b>Phase 1 only: fix the reed shelf</b>reed and collection pages Google can rank, the strength chart as a page, the product feed · ~$11K</button><button class="preset" type="button" data-p="1000,2000,0.4,2.0,45,2.5" aria-pressed="true"><b>Both phases: + point the ads at reeds (recommended)</b>Shopping and search ads on reed, mouthpiece and case searches, managed monthly · ~$53K with the ad budget</button>
+      </div>
+    </section>
+
+    <section class="result" aria-live="polite" aria-label="Outcome">
+      <div>
+        <div class="label">First-year sales from new customers, a year, once the work is live (by month 12)</div>
+        <div class="big" id="rev">$124,200</div>
+        <div class="sub" id="revSub"></div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="stat"><div class="v" id="cust">0</div><div class="l">new customers a year</div></div>
+        <div class="stat"><div class="v" id="clk">0</div><div class="l">new ad clicks a month</div></div>
+        <div class="stat"><div class="v" id="roas">$0</div><div class="l">sales per $1 of ads</div></div>
+        <div class="stat"><div class="v" id="roi">$0</div><div class="l">sales per $1 of plan</div></div>
+      </div>
+      <div class="bars">
+        <div class="t">New sales a year by source</div>
+        <div class="bar"><span>Google Ads</span><div class="fill"><i id="b0"></i></div><span class="n" id="n0">0</span></div>
+        <div class="bar"><span>Google and AI</span><div class="fill"><i id="b1"></i></div><span class="n" id="n1">0</span></div>
+      </div>
+      <div class="tscroll">
+      <table aria-label="Conversion sensitivity">
+        <thead><tr><th>If a visit becomes a customer at</th><th>New customers / yr</th><th>New sales / yr</th></tr></thead>
+        <tbody id="sens"></tbody>
+      </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="inaction">
+    <h2>What's at stake</h2>
+    <p>The reed shopper who hasn’t chosen a brand is where Vandoren and D’Addario win by default. Saxophone reed searches run about <b>18,600 a month</b> in the US; the ones without the shop’s name bring bostonsaxshop.com about <b>210.0 clicks a month</b>. A year ago it sat in Google’s top three for “saxophone reeds”, “saxophone reed” and “sax reeds”; today it is #7 for the first and off page one for the other two, and 34 of 67 reed rankings have gone (Ahrefs). Asked for the best jazz reeds, Google’s AI names D’Addario, Vandoren and Légère; it names Boston Sax Shop when someone asks for a boutique alternative. At these rates the plan you pick is worth about <b id="perMonth">$0</b> a month in first-year sales from new customers once the work is live, before necks, mouthpieces, cases and saxophones.</p>
+    <p style="margin-top:10px">Separately: about nine in ten of the shop’s paid search clicks in Similarweb’s keyword sample are on its own name, where it already ranks first. A short test can show how many of those would arrive anyway. That is a saving, so it is not in the sales figure above.</p>
+  </div>
+
+  <div class="foot">
+    <div>Sources: Ahrefs, US, Dec 6, 2026 (search volumes, positions today and a year ago, cost per click; modeled); Similarweb, US, Aug–Oct 2026 (visits, paid and organic clicks by keyword; modeled; keyword-level clicks cover about half of paid search visits); Google US, live checks, Dec 6, 2026; bostonsaxshop.com, Dec 6, 2026.</div>
+    <div>Formula: new customers a year = (new Google and AI visits × the share that become customers + new ad clicks × that share × 0.75) × 12; new ad clicks = budget ÷ cost per click, less the ~200 ad clicks a month that already come from searches without the shop’s name; sales = new customers × orders in a customer’s first year × average order. Once the work is live (by month 12), not a ramped year. Sales per $1 of plan = sales ÷ the draft year-one investment: Phase 1 ~$11.3K; both phases add ~$21.7K of fees and 10 months of the ad budget (ROAST 2026 US rate card + 15% project management; fees are a draft). Every rate is a placeholder until Boston Sax Shop shares its own.</div>
+    <div>Part of the ROAST × Boston Sax Shop reed growth plan, December 2026.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const C={"TODAY": 200.0, "REL": 0.75, "MARKET": 72300, "CEIL": 0.15, "P1": 11316, "P2": 21718, "MONTHS": 10};
+  const ids=["g", "budget", "cpc", "cvr", "order", "reorders"];
+  const els=ids.map($);
+  const fmtI=n=>Math.round(n).toLocaleString('en-US');
+  const fmtD=n=>'$'+Math.round(n).toLocaleString('en-US');
+  const fmtK=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e4?'$'+Math.round(n/1e3)+'K':fmtD(n);
+  const fmtD2=n=>'$'+n.toFixed(2);
+  const presets=[...document.querySelectorAll('.preset')];
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let due=new Date(today.getFullYear(),11,21); if(due<today) due=new Date(today.getFullYear()+1,11,21);
+  $('days').textContent=Math.max(0,Math.ceil((due-today)/86400000));
+  function model(v){
+    const c=v.cvr/100, cv=v.order*v.reorders;
+    const clicks=v.budget>0?v.budget/v.cpc:0, nc=Math.max(0,clicks-(v.budget>0?C.TODAY:0));
+    const cG=v.g*c*12, cA=nc*c*C.REL*12;
+    const fee=C.P1+(v.budget>0?C.P2+v.budget*C.MONTHS:0);
+    return {clicks,nc,cG,cA,cust:cG+cA,rG:cG*cv,rA:cA*cv,rev:(cG+cA)*cv,roas:c*C.REL*cv/v.cpc,fee};
+  }
+  function vals(){const v={};ids.forEach((k,i)=>v[k]=+els[i].value);return v;}
+  function render(){
+    const v=vals(), o=model(v);
+    $('gOut').value=fmtI(v.g); $('budgetOut').value=fmtD(v.budget); $('cpcOut').value=fmtD2(v.cpc); $('cvrOut').value=v.cvr.toFixed(1)+'%'; $('orderOut').value=fmtD(v.order); $('reordersOut').value=v.reorders.toFixed(1);
+    const sh=o.clicks/C.MARKET;
+    $('budgetBand').textContent=v.budget>0?`${fmtI(o.clicks)} clicks a month, about ${(sh*100).toFixed(0)}% of the ~${fmtI(C.MARKET)} searches`+(sh>C.CEIL?'; ads rarely win more than ~15%, so this budget may not all spend':''):'No ads counted';
+    $('rev').textContent=fmtD(o.rev);
+    $('revSub').textContent=`Google Ads ${fmtK(o.rA)} + Google and AI visits ${fmtK(o.rG)} a year by month 12 (US).`;
+    $('cust').textContent=fmtI(o.cust);
+    $('clk').textContent=fmtI(o.nc);
+    $('roas').textContent=v.budget>0?fmtD2(o.roas):'—';
+    $('roi').textContent=o.rev?fmtD2(o.rev/o.fee):'—';
+    const mx=Math.max(o.rA,o.rG,1)*1.08;
+    [o.rA,o.rG].forEach((y,i)=>{$('b'+i).style.width=(y/mx*100)+'%';$('n'+i).textContent=fmtK(y);});
+    $('sens').innerHTML=[Math.max(0.5,v.cvr-0.5),v.cvr,Math.min(5,v.cvr+0.5)].map(c=>{const m=model(Object.assign({},v,{cvr:c}));return `<tr><td>${c.toFixed(1)}%</td><td>${fmtI(m.cust)}</td><td>${fmtD(m.rev)}</td></tr>`;}).join('');
+    $('perMonth').textContent=fmtD(o.rev/12);
+    presets.forEach(pr=>{const q=pr.dataset.p.split(',').map(Number);pr.setAttribute('aria-pressed',String(q.every((z,k)=>Math.abs(z-(+els[k].value))<1e-9)));});
+    try{localStorage.setItem('bostonsaxshop-calc',JSON.stringify(els.map(e=>e.value)));}catch(e){}
+  }
+  els.forEach(el=>el.addEventListener('input',render));
+  presets.forEach(pr=>pr.addEventListener('click',()=>{const q=pr.dataset.p.split(',');els.forEach((el,k)=>el.value=q[k]);render();}));
+  try{if(location.hash==='#saved'){const s=JSON.parse(localStorage.getItem('bostonsaxshop-calc'));if(Array.isArray(s)&&s.length===els.length){els.forEach((el,k)=>el.value=s[k]);}}}catch(e){}
+  render();
+})();
+</script>
+<!-- layout-guard:start: roast-deck-kit/layout_guard.py -->
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.result .big,.stat .v,.funnel .v,.key .v'));
+  if(!els.length) return;
+  function fit(el){
+    el.style.fontSize='';
+    var w=el.clientWidth; if(!w) return;
+    var min=el.classList.contains('big')?28:13;
+    for(var i=0;i<4&&el.scrollWidth>w+0.5;i++){
+      var fs=parseFloat(getComputedStyle(el).fontSize);
+      var next=Math.max(min,fs*w/el.scrollWidth-0.5);
+      if(next>=fs) break;
+      el.style.fontSize=next.toFixed(1)+'px';
+    }
+  }
+  function all(){els.forEach(fit);}
+  var mo=new MutationObserver(all);
+  els.forEach(function(el){mo.observe(el,{childList:true,characterData:true,subtree:true});});
+  var raf=0; function soon(){if(!raf) raf=requestAnimationFrame(function(){raf=0;all();});}
+  window.addEventListener('resize',soon);
+  if(window.ResizeObserver){
+    var last=new WeakMap();
+    var ro=new ResizeObserver(function(entries){
+      var changed=false;
+      entries.forEach(function(e){var w=Math.round(e.contentRect.width);if(last.get(e.target)!==w){last.set(e.target,w);changed=true;}});
+      if(changed) soon();
+    });
+    [].slice.call(document.querySelectorAll('.result,.stat,.funnel .step,.key')).forEach(function(b){ro.observe(b);});
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
+  all();
+})();
+</script>
+<!-- layout-guard:end -->
+</body>
+</html>
