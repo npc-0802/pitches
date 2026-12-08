@@ -65,6 +65,7 @@ Interactive pages that accompany ROAST pitch decks. Static HTML, served with Git
 | Vivobarefoot Order-Value Calculator — what fixing the product facts Google and AI read, building the category pages shoppers search for and winning the sources AI quotes is worth in new US online orders and sales, by phase | `vivobarefoot-order-value-calculator/` |
 | Sensible Care New-Patient Calculator — what the 2027 plan is worth in new patients and what each one costs: $450K of paid media at $300 per completed first visit, plus search and AI answers, with ROAST's fee at any media level | `sensiblecare-new-patient-calculator/` |
 | 128 Plumbing Booked-Job Value Calculator — what being found beyond the map is worth in booked jobs: town pages and profiles, ads for heat pump and replacement searches, and a heat pump and Mass Save hub, with revenue per $1 of ads and of the plan | `128plumbing-booked-job-value-calculator/` |
+| TickPick Search & AI Value Calculator — what being in Google’s ticket panels and AI answers is worth to TickPick (Google Events feed, team and event pages AI names, trust pages and AI assistants), plus a paid-search workstream, with back per $1 of the plan | `tickpick-search-ai-value-calculator/` |
 
 ## Favicon and link previews
 
